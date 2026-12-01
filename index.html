@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f28c18">
+<title>VOLTAX | Science & Engineering Learning</title>
+<style>
+:root {
+  --orange:#f28c18;
+  --dark:#d96f00;
+  --bg:#fff8ef;
+  --white:#fff;
+  --text:#242424;
+  --line:#ead9c5;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,textarea { font:inherit; }
+button { cursor:pointer; }
+
+header {
+  background:var(--orange);
+  color:white;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand {
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.search {
+  flex:1;
+  max-width:700px;
+  margin:auto;
+}
+.search input {
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:25px;
+}
+.header-buttons {
+  display:flex;
+  gap:8px;
+}
+.header-buttons button {
+  border:0;
+  border-radius:20px;
+  padding:10px;
+  color:#9b4d00;
+  background:white;
+}
+.layout {
+  display:grid;
+  grid-template-columns:250px 1fr;
+  min-height:90vh;
+}
+aside {
+  background:white;
+  padding:15px;
+  border-right:1px solid var(--line);
+}
+nav button {
+  width:100%;
+  padding:12px;
+  margin:3px 0;
+  border:0;
+  background:white;
+  text-align:left;
+  border-radius:8px;
+}
+nav button:hover,
+nav button.active {
+  background:#fff0dc;
+  color:#a95100;
+}
+main {
+  padding:25px;
+  min-width:0;
+}
+.hero {
+  background:linear-gradient(120deg,#f28c18,#ffb44f);
+  color:white;
+  padding:35px;
+  border-radius:16px;
+  margin-bottom:25px;
+}
+.hero h1 {
+  font-size:35px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:12px;
+}
+.card h3 { margin-top:0; }
+.card p {
+  color:#555;
+  line-height:1.5;
+}
+.btn {
+  background:var(--orange);
+  color:white;
+  padding:10px 15px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+.btn:hover { background:var(--dark); }
+.secondary {
+  background:white;
+  color:#9b4d00;
+  border:1px solid var(--line);
+}
+.lesson {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  line-height:1.7;
+}
+.example {
+  background:#fff5e8;
+  border-left:4px solid var(--orange);
+  padding:15px;
+  margin:15px 0;
+}
+.hidden { display:none!important; }
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+input,textarea {
+  border:1px solid #d8c7b4;
+  padding:10px;
+  border-radius:8px;
+}
+.notes-layout {
+  display:grid;
+  grid-template-columns:230px 1fr;
+  gap:15px;
+}
+.note-list {
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  max-height:400px;
+  overflow:auto;
+}
+.note-item {
+  padding:10px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+.note-editor {
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.note-editor input,
+.note-editor textarea {
+  width:100%;
+}
+.note-editor textarea {
+  min-height:180px;
+}
+canvas {
+  width:100%;
+  height:280px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  background:white;
+  touch-action:none;
+}
+.chat-box {
+  height:350px;
+  overflow:auto;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+}
+.msg {
+  padding:12px;
+  border-radius:10px;
+  margin:8px 0;
+  max-width:90%;
+  white-space:pre-wrap;
+  line-height:1.5;
+}
+.bot { background:#fff0dc; }
+.user {
+  background:#e8f1ff;
+  margin-left:auto;
+}
+.chat-row {
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+.chat-row input { flex:1; min-width:0; }
+footer {
+  text-align:center;
+  padding:20px;
+  color:#777;
+}
+@media(max-width:800px) {
+  header { flex-wrap:wrap; }
+  .search {
+    order:3;
+    flex-basis:100%;
+  }
+  .layout { grid-template-columns:1fr; }
+  aside {
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  nav {
+    display:flex;
+    gap:5px;
+  }
+  nav button { width:auto; }
+  main { padding:14px; }
+  .notes-layout { grid-template-columns:1fr; }
+  .note-list {
+    display:flex;
+    max-height:150px;
+    overflow-x:auto;
+  }
+  .note-item { min-width:140px; }
+}
+@media(max-width:420px) {
+  .brand { font-size:21px; }
+  .hero { padding:20px; }
+  .hero h1 { font-size:26px; }
+  canvas { height:220px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">VOLTAX</div>
+
+  <div class="search">
+    <input id="search"
+      placeholder="Search science, engineering and medical topics..."
+      oninput="searchContent(this.value)">
+  </div>
+
+  <div class="header-buttons">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('notes')">Notes</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside>
+<nav id="navigation">
+  <button onclick="showPage('home')">🏠 Home</button>
+  <button onclick="showPage('subjects')">📚 All Subjects</button>
+  <button onclick="showPage('chat')">🤖 Learning Chatbot</button>
+  <button onclick="showPage('notes')">📝 My Notes</button>
+</nav>
+</aside>
+
+<main>
+
+<section id="homePage">
+  <div class="hero">
+    <h1>Welcome to VOLTAX</h1>
+    <p>
+      Learn Science, Engineering, Technology and Medicine
+      from basic to advanced levels with simple explanations
+      and practical examples.
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" onclick="showPage('subjects')">
+      Explore Subjects
+    </button>
+    <button class="btn secondary" onclick="showPage('chat')">
+      Ask Chatbot
+    </button>
+    <button class="btn secondary" onclick="newNote();showPage('notes')">
+      Create Notes
+    </button>
+  </div>
+
+  <h2>Learning Areas</h2>
+  <div class="grid" id="homeSubjects"></div>
+</section>
+
+<section id="subjectsPage" class="hidden">
+  <h2>All Subjects</h2>
+  <div class="grid" id="allSubjects"></div>
+</section>
+
+<section id="lessonPage" class="hidden">
+  <button class="btn secondary" onclick="showPage('subjects')">
+    ← Back to Subjects
+  </button>
+  <div id="lessonContent"></div>
+</section>
+
+<section id="searchPage" class="hidden">
+  <h2>Search Results</h2>
+  <div id="searchResults"></div>
+</section>
+
+<section id="notesPage" class="hidden">
+  <h2>My Notes & Drawing Pad</h2>
+  <p>Unlimited note pages saved in your browser.</p>
+
+  <div class="toolbar">
+    <button class="btn" onclick="newNote()">+ New Note</button>
+    <button class="btn secondary" onclick="exportNotes()">
+      Export Notes
+    </button>
+  </div>
+
+  <div class="notes-layout">
+    <div class="note-list" id="noteList"></div>
+    <div class="note-editor" id="noteEditor">
+      Select or create a note.
+    </div>
+  </div>
+</section>
+
+<section id="chatPage" class="hidden">
+  <h2>VOLTAX Learning Chatbot</h2>
+  <p>
+    This chatbot searches the existing learning content
+    inside this website. It is not connected to external AI.
+  </p>
+
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot">
+      Hello! Ask me about Physics, Chemistry, Biology,
+      Engineering, Programming or Medicine.
+    </div>
+  </div>
+
+  <div class="chat-row">
+    <input id="chatInput"
+      placeholder="Ask a learning question..."
+      onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="btn" onclick="sendChat()">Send</button>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  VOLTAX Learning Hub | Science • Technology • Engineering • Medicine
+</footer>
+
+<script>
+
+// SUBJECT DATABASE
+
+const subjects = [
+
+{
+id:"physics",
+name:"Physics",
+icon:"⚛️",
+desc:"Matter, energy, motion and forces.",
+topics:[
+["Motion","Motion means change in position over time.","Example: A car moving along a road is in motion."],
+["Force","Force is a push or pull. Newton's second law is F = m × a.","Example: A 2 kg object accelerating at 3 m/s² experiences 6 N of force."],
+["Energy","Energy is the ability to do work. It includes kinetic and potential energy.","Example: A moving bicycle has kinetic energy."],
+["Electricity","Electricity involves electric charges. Ohm's law is V = I × R.","Example: 6 volts across 3 ohms produces 2 amperes."],
+["Waves","Waves transfer energy from one place to another.","Example: Sound travels through air as a mechanical wave."],
+["Thermodynamics","Thermodynamics studies heat, temperature and energy.","Example: Heat moves naturally from hot objects to colder surroundings."]
+]
+},
+
+{
+id:"chemistry",
+name:"Chemistry",
+icon:"🧪",
+desc:"Atoms, molecules and chemical reactions.",
+topics:[
+["Atoms","Atoms are the basic units of chemical elements.","Example: Carbon atoms have 6 protons."],
+["Periodic Table","The periodic table arranges elements by atomic number.","Example: Sodium and potassium belong to the same group."],
+["Chemical Reactions","Chemical reactions convert reactants into products.","Example: 2H2 + O2 → 2H2O."],
+["Acids and Bases","Acids and bases have different chemical properties. pH describes acidity and alkalinity.","Example: Lemon juice is acidic."],
+["Organic Chemistry","Organic chemistry mainly studies carbon compounds.","Example: Ethanol is an organic compound."]
+]
+},
+
+{
+id:"biology",
+name:"Biology",
+icon:"🧬",
+desc:"Cells, genetics, plants and living organisms.",
+topics:[
+["Cells","The cell is the basic unit of life.","Example: Human body tissues contain specialised cells."],
+["DNA","DNA stores hereditary information.","Example: DNA contributes to inherited characteristics."],
+["Photosynthesis","Plants use sunlight to convert carbon dioxide and water into sugars and oxygen.","Example: Green leaves perform photosynthesis."],
+["Human Body","The human body contains many interconnected systems.","Example: The circulatory system transports blood."]
+]
+},
+
+{
+id:"mathematics",
+name:"Mathematics",
+icon:"📐",
+desc:"Numbers, algebra, geometry and calculus.",
+topics:[
+["Arithmetic","Arithmetic uses addition, subtraction, multiplication and division.","Example: 25% of 200 is 50."],
+["Algebra","Algebra uses letters and symbols to represent numbers.","Example: x + 5 = 12, so x = 7."],
+["Geometry","Geometry studies shapes, angles and measurements.","Example: Triangle area = 1/2 × base × height."],
+["Calculus","Calculus studies rates of change and accumulation.","Example: The derivative of x² is 2x."]
+]
+},
+
+{
+id:"computer",
+name:"Computer Science",
+icon:"💻",
+desc:"Programming, computers, software and networks.",
+topics:[
+["Computer Basics","Computers receive input, process information and produce output.","Example: A keyboard provides input."],
+["Programming","Programming means writing instructions for computers.","Example: JavaScript can respond to button clicks."],
+["HTML","HTML creates the structure of websites.","Example: HTML uses headings, paragraphs and buttons."],
+["CSS","CSS controls website appearance.","Example: CSS changes colours, spacing and layout."],
+["JavaScript","JavaScript adds functionality to websites.","Example: JavaScript can calculate values."],
+["Algorithms","An algorithm is a sequence of steps to solve a problem.","Example: A sorting algorithm arranges numbers."]
+]
+},
+
+{
+id:"electrical",
+name:"Electrical Engineering",
+icon:"⚡",
+desc:"Circuits, motors, power and electronics.",
+topics:[
+["Electrical Circuits","Circuits provide a closed path for electrical current.","Example: A battery connected to a bulb forms a simple circuit."],
+["Voltage","Voltage is electrical potential difference.","Example: A 12V battery supplies 12 volts."],
+["Current","Current is the flow of electric charge.","Example: Current is measured in amperes."],
+["Resistance","Resistance opposes current flow.","Example: A resistor limits current in a circuit."],
+["Motors","Electric motors convert electrical energy into mechanical energy.","Example: Electric vehicle motors rotate the wheels."],
+["Generators","Generators convert mechanical energy into electrical energy.","Example: Power stations use generators."]
+]
+},
+
+{
+id:"mechanical",
+name:"Mechanical Engineering",
+icon:"⚙️",
+desc:"Machines, engines and manufacturing.",
+topics:[
+["Engineering Mechanics","Engineering mechanics studies forces and motion.","Example: A lever helps lift heavy loads."],
+["Thermodynamics","Studies heat and energy conversion.","Example: Engines convert heat energy into mechanical work."],
+["Fluid Mechanics","Studies liquids and gases in motion.","Example: Water flowing through a pipe."],
+["Machine Design","Machine design develops safe and reliable mechanical components.","Example: Designing a shaft for an electric motor."],
+["Automobile Engineering","Studies vehicles, engines, brakes and suspension systems.","Example: Electric vehicles use traction motors."]
+]
+},
+
+{
+id:"civil",
+name:"Civil Engineering",
+icon:"🏗️",
+desc:"Buildings, roads, bridges and construction.",
+topics:[
+["Structural Engineering","Studies structures and their ability to withstand loads.","Example: Designing a bridge."],
+["Concrete","Concrete is widely used in construction.","Example: Reinforced concrete uses steel bars."],
+["Surveying","Surveying measures land and positions.","Example: Measuring a building site."],
+["Geotechnical Engineering","Studies soil and foundations.","Example: Testing soil before constructing a building."]
+]
+},
+
+{
+id:"chemical",
+name:"Chemical Engineering",
+icon:"🏭",
+desc:"Chemical processes and industrial production.",
+topics:[
+["Process Engineering","Designs processes to manufacture products.","Example: Chemical production plants."],
+["Mass Balance","Tracks material entering and leaving a process.","Example: Calculating water input and output."],
+["Heat Transfer","Studies how heat moves between materials.","Example: Industrial heat exchangers."],
+["Separation","Separates different components of mixtures.","Example: Distillation."]
+]
+},
+
+{
+id:"medical",
+name:"Medicine & Medical Science",
+icon:"🩺",
+desc:"Human anatomy, physiology and health science.",
+topics:[
+["Human Anatomy","Studies the structure of the human body.","Example: The heart is located in the chest."],
+["Physiology","Studies how body systems function.","Example: The lungs exchange oxygen and carbon dioxide."],
+["Microbiology","Studies microorganisms.","Example: Bacteria and fungi."],
+["Pharmacology","Studies medicines and their effects.","Example: Medicines can interact with receptors in the body."],
+["Public Health","Studies health and disease prevention in communities.","Example: Clean drinking water helps prevent disease."]
+]
+},
+
+{
+id:"environment",
+name:"Environmental Science",
+icon:"🌍",
+desc:"Climate, pollution and sustainability.",
+topics:[
+["Climate","Climate describes long-term weather patterns.","Example: Average temperatures over many years."],
+["Pollution","Pollution introduces harmful substances into the environment.","Example: Industrial wastewater can pollute rivers."],
+["Renewable Energy","Energy from naturally replenished sources.","Example: Solar and wind power."]
+]
+},
+
+{
+id:"aerospace",
+name:"Aerospace Engineering",
+icon:"🚀",
+desc:"Aircraft, spacecraft and propulsion.",
+topics:[
+["Aerodynamics","Studies air movement around objects.","Example: Aircraft wings generate lift."],
+["Propulsion","Studies systems that produce thrust.","Example: Jet engines."],
+["Space Engineering","Studies spacecraft and satellite systems.","Example: Solar-powered satellites."]
+]
+},
+
+{
+id:"materials",
+name:"Materials Science",
+icon:"🔩",
+desc:"Metals, polymers, ceramics and composites.",
+topics:[
+["Metals","Metals are commonly strong and electrically conductive.","Example: Copper is used in electrical wiring."],
+["Polymers","Polymers contain long molecular chains.","Example: Plastic materials."],
+["Composites","Composites combine different materials.","Example: Fibreglass."]
+]
+}
+
+];
+
+// PAGE NAVIGATION
+
+function showPage(page) {
+  const pages=[
+    "home","subjects","lesson",
+    "search","notes","chat"
+  ];
+
+  pages.forEach(p=>{
+    document.getElementById(p+"Page")
+      .classList.toggle("hidden",p!==page);
+  });
+
+  if(page==="notes") renderNotes();
+}
+
+// SUBJECT DISPLAY
+
+function subjectCards() {
+  let html="";
+
+  subjects.forEach(s=>{
+    html+=`
+      <div class="card">
+        <h3>${s.icon} ${s.name}</h3>
+        <p>${s.desc}</p>
+        <button class="btn"
+          onclick="openSubject('${s.id}')">
+          Open Subject
+        </button>
+      </div>`;
+  });
+
+  document.getElementById("homeSubjects").innerHTML=html;
+  document.getElementById("allSubjects").innerHTML=html;
+}
+
+function openSubject(id) {
+  const s=subjects.find(x=>x.id===id);
+
+  let html=`
+    <div class="hero">
+      <h1>${s.icon} ${s.name}</h1>
+      <p>${s.desc}</p>
+    </div>
+    <div class="grid">`;
+
+  s.topics.forEach((t,i)=>{
+    html+=`
+      <div class="card">
+        <h3>${t[0]}</h3>
+        <p>${t[1]}</p>
+        <button class="btn"
+          onclick="openLesson('${id}',${i})">
+          Study Topic
+        </button>
+      </div>`;
+  });
+
+  html+="</div>";
+
+  document.getElementById("lessonContent").innerHTML=html;
+  showPage("lesson");
+}
+
+function openLesson(id,index) {
+  const s=subjects.find(x=>x.id===id);
+  const t=s.topics[index];
+
+  document.getElementById("lessonContent").innerHTML=`
+    <div class="lesson">
+      <h2>${t[0]}</h2>
+      <p>${t[1]}</p>
+      <h3>Simple Example</h3>
+      <div class="example">${t[2]}</div>
+      <h3>Remember</h3>
+      <p>Understand the basic concept first.
+      Practise examples and gradually study advanced topics.</p>
+      <button class="btn"
+        onclick="makeLessonNote('${id}',${index})">
+        Create Notes
+      </button>
+    </div>`;
+
+  showPage("lesson");
+}
+
+// SEARCH FUNCTION
+
+function searchContent(value) {
+  if(value.trim().length<2) {
+    if(!value.trim()) showPage("home");
+    return;
+  }
+
+  let results=[];
+
+  subjects.forEach(s=>{
+    s.topics.forEach((t,i)=>{
+      const content=(s.name+" "+t.join(" ")).toLowerCase();
+
+      if(content.includes(value.toLowerCase())) {
+        results.push({
+          subject:s,
+          topic:t,
+          index:i
+        });
+      }
+    });
+  });
+
+  let html="";
+
+  if(results.length===0) {
+    html="<p>No matching topics found.</p>";
+  }
+
+  results.forEach(r=>{
+    html+=`
+      <div class="card">
+        <h3>${r.topic[0]}</h3>
+        <p>${r.subject.name}</p>
+        <button class="btn"
+          onclick="openLesson('${r.subject.id}',${r.index})">
+          Open Lesson
+        </button>
+      </div>`;
+  });
+
+  document.getElementById("searchResults").innerHTML=html;
+  showPage("search");
+}
+
+// NOTES SYSTEM
+
+let currentNote=null;
+let drawing=false;
+let lastPoint=null;
+
+function getNotes() {
+  return JSON.parse(localStorage.getItem("voltaxNotes")||"[]");
+}
+
+function saveNotes(notes) {
+  localStorage.setItem("voltaxNotes",JSON.stringify(notes));
+}
+
+function newNote() {
+  const note={
+    id:Date.now().toString(),
+    title:"Untitled Note",
+    body:"",
+    drawing:""
+  };
+
+  let notes=getNotes();
+  notes.unshift(note);
+  saveNotes(notes);
+
+  currentNote=note.id;
+  renderNotes();
+}
+
+function makeLessonNote(id,index) {
+  const s=subjects.find(x=>x.id===id);
+  const t=s.topics[index];
+
+  const note={
+    id:Date.now().toString(),
+    title:t[0],
+    body:"Subject: "+s.name+
+      "\n\n"+t[1]+
+      "\n\nExample: "+t[2]+
+      "\n\nMy Notes:\n",
+    drawing:""
+  };
+
+  const notes=getNotes();
+  notes.unshift(note);
+  saveNotes(notes);
+
+  currentNote=note.id;
+  showPage("notes");
+}
+
+function renderNotes() {
+  const notes=getNotes();
+
+  document.getElementById("noteList").innerHTML=
+    notes.map(n=>`
+      <div class="note-item"
+        onclick="selectNote('${n.id}')">
+        ${n.title}
+      </div>
+    `).join("");
+
+  const note=notes.find(n=>n.id===currentNote);
+
+  if(!note) {
+    document.getElementById("noteEditor").innerHTML=
+      "Create a new note to begin.";
+    return;
+  }
+
+  document.getElementById("noteEditor").innerHTML=`
+    <input id="noteTitle"
+      value="${escapeHTML(note.title)}"
+      placeholder="Note title">
+
+    <textarea id="noteBody"
+      placeholder="Write your notes here...">${escapeHTML(note.body)}</textarea>
+
+    <h3>Drawing Pad</h3>
+
+    <canvas id="drawingCanvas"
+      width="1200" height="400"></canvas>
+
+    <div class="toolbar">
+      <button class="btn secondary"
+        onclick="clearDrawing()">Clear Drawing</button>
+
+      <button class="btn"
+        onclick="saveCurrentNote()">Save Note</button>
+
+      <button class="btn"
+        onclick="deleteNote()">Delete Note</button>
+    </div>
+  `;
+
+  setupDrawing(note);
+}
+
+function escapeHTML(value) {
+  return String(value||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function selectNote(id) {
+  currentNote=id;
+  renderNotes();
+}
+
+function setupDrawing(note) {
+  const canvas=document.getElementById("drawingCanvas");
+  const ctx=canvas.getContext("2d");
+
+  ctx.lineWidth=4;
+  ctx.lineCap="round";
+  ctx.strokeStyle="#222";
+
+  if(note.drawing) {
+    const img=new Image();
+    img.onload=()=>ctx.drawImage(img,0,0);
+    img.src=note.drawing;
+  }
+
+  function point(e) {
+    const rect=canvas.getBoundingClientRect();
+    return {
+      x:(e.clientX-rect.left)*canvas.width/rect.width,
+      y:(e.clientY-rect.top)*canvas.height/rect.height
+    };
+  }
+
+  canvas.onpointerdown=e=>{
+    drawing=true;
+    lastPoint=point(e);
+    canvas.setPointerCapture(e.pointerId);
+  };
+
+  canvas.onpointermove=e=>{
+    if(!drawing) return;
+
+    const p=point(e);
+
+    ctx.beginPath();
+    ctx.moveTo(lastPoint.x,lastPoint.y);
+    ctx.lineTo(p.x,p.y);
+    ctx.stroke();
+
+    lastPoint=p;
+  };
+
+  canvas.onpointerup=()=>{
+    drawing=false;
+    lastPoint=null;
+  };
+
+  canvas.onpointercancel=()=>{
+    drawing=false;
+    lastPoint=null;
+  };
+}
+
+function clearDrawing() {
+  const c=document.getElementById("drawingCanvas");
+  c.getContext("2d").clearRect(0,0,c.width,c.height);
+}
+
+function saveCurrentNote() {
+  const notes=getNotes();
+  const note=notes.find(n=>n.id===currentNote);
+
+  if(!note) return;
+
+  note.title=document.getElementById("noteTitle").value;
+  note.body=document.getElementById("noteBody").value;
+
+  note.drawing=
+    document.getElementById("drawingCanvas")
+      .toDataURL("image/png");
+
+  saveNotes(notes);
+  alert("Note saved successfully!");
+}
+
+function deleteNote() {
+  if(!confirm("Delete this note?")) return;
+
+  saveNotes(getNotes().filter(n=>n.id!==currentNote));
+
+  currentNote=null;
+  renderNotes();
+}
+
+function exportNotes() {
+  const blob=new Blob(
+    [JSON.stringify(getNotes(),null,2)],
+    {type:"application/json"}
+  );
+
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="voltax-notes.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// BUILT-IN LEARNING CHATBOT
+
+function chatbotAnswer(question) {
+  const q=question.toLowerCase();
+  const results=[];
+
+  subjects.forEach(s=>{
+    s.topics.forEach(t=>{
+      const text=(s.name+" "+t.join(" ")).toLowerCase();
+
+      if(text.includes(q) ||
+        q.includes(t[0].toLowerCase())) {
+        results.push(t);
+      }
+    });
+  });
+
+  if(results.length===0) {
+    return "I could not find this topic in my existing learning database. Try searching for Physics, Chemistry, Biology, Electricity, Motors, DNA, Programming or Anatomy.";
+  }
+
+  return results.slice(0,3).map(t=>
+    t[0]+"\n"+t[1]+"\nExample: "+t[2]
+  ).join("\n\n");
+}
+
+function sendChat() {
+  const input=document.getElementById("chatInput");
+  const question=input.value.trim();
+
+  if(!question) return;
+
+  const box=document.getElementById("chatBox");
+
+  const user=document.createElement("div");
+  user.className="msg user";
+  user.textContent=question;
+  box.appendChild(user);
+
+  const bot=document.createElement("div");
+  bot.className="msg bot";
+  bot.textContent=chatbotAnswer(question);
+  box.appendChild(bot);
+
+  input.value="";
+  box.scrollTop=box.scrollHeight;
+}
+
+// INITIALISE WEBSITE
+
+subjectCards();
+
+</script>
+</body>
+</html>
