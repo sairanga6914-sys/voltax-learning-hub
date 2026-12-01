@@ -4,961 +4,562 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f28c18">
-<title>VOLTAX | Science & Engineering Learning</title>
+<title>VOLTAX | University Learning Hub</title>
 <style>
-:root {
-  --orange:#f28c18;
-  --dark:#d96f00;
-  --bg:#fff8ef;
-  --white:#fff;
-  --text:#242424;
-  --line:#ead9c5;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-button,input,textarea { font:inherit; }
-button { cursor:pointer; }
-
-header {
-  background:var(--orange);
-  color:white;
-  padding:14px 20px;
-  display:flex;
-  align-items:center;
-  gap:15px;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.brand {
-  font-size:26px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.search {
-  flex:1;
-  max-width:700px;
-  margin:auto;
-}
-.search input {
-  width:100%;
-  padding:12px;
-  border:0;
-  border-radius:25px;
-}
-.header-buttons {
-  display:flex;
-  gap:8px;
-}
-.header-buttons button {
-  border:0;
-  border-radius:20px;
-  padding:10px;
-  color:#9b4d00;
-  background:white;
-}
-.layout {
-  display:grid;
-  grid-template-columns:250px 1fr;
-  min-height:90vh;
-}
-aside {
-  background:white;
-  padding:15px;
-  border-right:1px solid var(--line);
-}
-nav button {
-  width:100%;
-  padding:12px;
-  margin:3px 0;
-  border:0;
-  background:white;
-  text-align:left;
-  border-radius:8px;
-}
-nav button:hover,
-nav button.active {
-  background:#fff0dc;
-  color:#a95100;
-}
-main {
-  padding:25px;
-  min-width:0;
-}
-.hero {
-  background:linear-gradient(120deg,#f28c18,#ffb44f);
-  color:white;
-  padding:35px;
-  border-radius:16px;
-  margin-bottom:25px;
-}
-.hero h1 {
-  font-size:35px;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:15px;
-}
-.card {
-  background:white;
-  border:1px solid var(--line);
-  padding:18px;
-  border-radius:12px;
-}
-.card h3 { margin-top:0; }
-.card p {
-  color:#555;
-  line-height:1.5;
-}
-.btn {
-  background:var(--orange);
-  color:white;
-  padding:10px 15px;
-  border:0;
-  border-radius:8px;
-  font-weight:bold;
-}
-.btn:hover { background:var(--dark); }
-.secondary {
-  background:white;
-  color:#9b4d00;
-  border:1px solid var(--line);
-}
-.lesson {
-  background:white;
-  padding:25px;
-  border-radius:12px;
-  line-height:1.7;
-}
-.example {
-  background:#fff5e8;
-  border-left:4px solid var(--orange);
-  padding:15px;
-  margin:15px 0;
-}
-.hidden { display:none!important; }
-.toolbar {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:15px 0;
-}
-input,textarea {
-  border:1px solid #d8c7b4;
-  padding:10px;
-  border-radius:8px;
-}
-.notes-layout {
-  display:grid;
-  grid-template-columns:230px 1fr;
-  gap:15px;
-}
-.note-list {
-  background:white;
-  padding:10px;
-  border-radius:10px;
-  max-height:400px;
-  overflow:auto;
-}
-.note-item {
-  padding:10px;
-  border-bottom:1px solid var(--line);
-  cursor:pointer;
-}
-.note-editor {
-  background:white;
-  padding:15px;
-  border-radius:10px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.note-editor input,
-.note-editor textarea {
-  width:100%;
-}
-.note-editor textarea {
-  min-height:180px;
-}
-canvas {
-  width:100%;
-  height:280px;
-  border:1px solid #ccc;
-  border-radius:8px;
-  background:white;
-  touch-action:none;
-}
-.chat-box {
-  height:350px;
-  overflow:auto;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:12px;
-}
-.msg {
-  padding:12px;
-  border-radius:10px;
-  margin:8px 0;
-  max-width:90%;
-  white-space:pre-wrap;
-  line-height:1.5;
-}
-.bot { background:#fff0dc; }
-.user {
-  background:#e8f1ff;
-  margin-left:auto;
-}
-.chat-row {
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-}
-.chat-row input { flex:1; min-width:0; }
-footer {
-  text-align:center;
-  padding:20px;
-  color:#777;
-}
-@media(max-width:800px) {
-  header { flex-wrap:wrap; }
-  .search {
-    order:3;
-    flex-basis:100%;
-  }
-  .layout { grid-template-columns:1fr; }
-  aside {
-    border-right:0;
-    border-bottom:1px solid var(--line);
-    overflow-x:auto;
-    white-space:nowrap;
-  }
-  nav {
-    display:flex;
-    gap:5px;
-  }
-  nav button { width:auto; }
-  main { padding:14px; }
-  .notes-layout { grid-template-columns:1fr; }
-  .note-list {
-    display:flex;
-    max-height:150px;
-    overflow-x:auto;
-  }
-  .note-item { min-width:140px; }
-}
-@media(max-width:420px) {
-  .brand { font-size:21px; }
-  .hero { padding:20px; }
-  .hero h1 { font-size:26px; }
-  canvas { height:220px; }
+:root{--orange:#f47721;--dark:#252525;--light:#fff8f2;--muted:#707070;--line:#eee}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--dark)}
+header{background:var(--orange);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo small{display:block;font-size:10px;letter-spacing:3px;font-weight:500}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:700}
+nav button{background:transparent;color:white}
+nav button:hover,nav button.active{background:white;color:var(--orange)}
+main{max-width:1250px;margin:auto;padding:24px 18px}
+.hero{background:var(--light);padding:30px 24px;border-radius:18px;margin-bottom:22px}
+.hero h1{font-size:clamp(27px,5vw,43px);margin:0 0 12px}
+.hero p{line-height:1.6;color:#555;max-width:750px}
+.search{display:flex;gap:8px;margin-top:20px}
+input,textarea,select{font:inherit;padding:12px;border:1px solid #ddd;border-radius:8px;width:100%;min-width:0}
+.search input{flex:1}
+.primary{background:var(--orange);color:white}
+.secondary{background:#fff0e5;color:#b84c00}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.subject-card,.topic-card,.panel{border:1px solid var(--line);border-radius:13px;padding:18px;background:white}
+.subject-card{cursor:pointer;transition:.15s}
+.subject-card:hover,.topic-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.subject-card h3{margin:9px 0}
+.subject-card p,.muted{color:var(--muted);line-height:1.5;font-size:14px}
+.subject-icon{font-size:28px}
+.tag{display:inline-block;background:#fff0e5;color:#b84c00;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 15px}
+.section-head h2{margin:0}
+.topic-card{cursor:pointer}
+.topic-card h3{margin:10px 0}
+.hidden{display:none!important}
+.back{background:#eee;color:#333;margin-bottom:15px}
+.lesson{max-width:900px;margin:auto}
+.lesson h1{font-size:clamp(25px,4vw,36px)}
+.lesson h2{color:#c75a0b;margin-top:25px}
+.lesson p,.lesson li{line-height:1.75;color:#444}
+.lesson .content-box{background:#fff8f2;border-left:4px solid var(--orange);padding:15px;border-radius:8px;margin:13px 0}
+.lesson pre{white-space:pre-wrap;background:#242424;color:#fff;padding:14px;border-radius:8px;overflow:auto}
+.lesson .formula{font-weight:bold;font-size:18px;color:#b84c00}
+.practice{background:#f7f7f7;padding:16px;border-radius:10px;margin-top:20px}
+#notesArea{display:grid;grid-template-columns:230px 1fr;gap:15px}
+.note-list{border:1px solid var(--line);border-radius:12px;padding:12px}
+.note-item{display:flex;justify-content:space-between;gap:8px;padding:10px;border-bottom:1px solid var(--line);cursor:pointer}
+.note-item.active{background:#fff0e5}
+.note-editor{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+.note-editor textarea{min-height:260px;resize:vertical;margin-top:10px}
+.draw-wrap{margin-top:12px}
+canvas{width:100%;height:250px;border:1px solid #ddd;border-radius:8px;touch-action:none;background:white}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chatbox{max-width:850px;margin:auto;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chat-head{background:var(--orange);color:white;padding:15px;font-weight:bold}
+.chat-messages{height:390px;overflow:auto;padding:15px;background:#fffdfb}
+.msg{padding:11px 13px;border-radius:12px;margin:8px 0;max-width:88%;line-height:1.5;white-space:pre-wrap}
+.bot{background:#f1f1f1}
+.user{background:#fff0e5;margin-left:auto}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+footer{text-align:center;padding:25px;color:#888;font-size:13px}
+.empty{padding:25px;text-align:center;color:#777}
+@media(max-width:650px){
+ header{padding:14px}
+ nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ nav button{padding:10px 5px;font-size:12px}
+ main{padding:15px 12px}
+ .hero{padding:22px 16px}
+ .search{flex-direction:column}
+ #notesArea{grid-template-columns:1fr}
+ .note-list{max-height:180px;overflow:auto}
+ .chat-messages{height:330px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="brand">VOLTAX</div>
-
-  <div class="search">
-    <input id="search"
-      placeholder="Search science, engineering and medical topics..."
-      oninput="searchContent(this.value)">
-  </div>
-
-  <div class="header-buttons">
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('notes')">Notes</button>
-  </div>
+ <div class="logo">VOLTAX<small>LEARN • EXPLORE • INNOVATE</small></div>
+ <nav>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('subjects',this)">Subjects</button>
+  <button onclick="showPage('notes',this)">My Notes</button>
+  <button onclick="showPage('chat',this)">Chatbot</button>
+  <button onclick="showPage('about',this)">About</button>
+ </nav>
 </header>
 
-<div class="layout">
-
-<aside>
-<nav id="navigation">
-  <button onclick="showPage('home')">🏠 Home</button>
-  <button onclick="showPage('subjects')">📚 All Subjects</button>
-  <button onclick="showPage('chat')">🤖 Learning Chatbot</button>
-  <button onclick="showPage('notes')">📝 My Notes</button>
-</nav>
-</aside>
-
 <main>
-
-<section id="homePage">
-  <div class="hero">
-    <h1>Welcome to VOLTAX</h1>
-    <p>
-      Learn Science, Engineering, Technology and Medicine
-      from basic to advanced levels with simple explanations
-      and practical examples.
-    </p>
+<section id="home">
+ <div class="hero">
+  <span class="tag">UNDERGRADUATE LEARNING HUB</span>
+  <h1>Learn Science & Engineering, Step by Step.</h1>
+  <p>Explore university-level concepts in science, mathematics, engineering, computer science and medical sciences. Learn with simple explanations, examples, formulas, applications and practice questions.</p>
+  <div class="search">
+   <input id="globalSearch" placeholder="Search any subject, topic, formula or concept..." oninput="searchLessons(this.value)">
+   <button class="primary" onclick="searchLessons(document.getElementById('globalSearch').value)">Search</button>
   </div>
-
-  <div class="toolbar">
-    <button class="btn" onclick="showPage('subjects')">
-      Explore Subjects
-    </button>
-    <button class="btn secondary" onclick="showPage('chat')">
-      Ask Chatbot
-    </button>
-    <button class="btn secondary" onclick="newNote();showPage('notes')">
-      Create Notes
-    </button>
-  </div>
-
-  <h2>Learning Areas</h2>
-  <div class="grid" id="homeSubjects"></div>
+ </div>
+ <div class="section-head"><h2>Explore subjects</h2><span class="muted" id="countLabel"></span></div>
+ <div class="grid" id="homeSubjects"></div>
+ <div class="section-head"><h2>Search results</h2></div>
+ <div id="searchResults" class="grid"><div class="empty">Search for a topic to find lessons.</div></div>
 </section>
 
-<section id="subjectsPage" class="hidden">
-  <h2>All Subjects</h2>
-  <div class="grid" id="allSubjects"></div>
+<section id="subjects" class="hidden">
+ <div class="section-head"><h2>All Subjects</h2></div>
+ <p class="muted">Choose a subject to explore its undergraduate curriculum and lessons.</p>
+ <div class="grid" id="allSubjects"></div>
+</section>
+
+<section id="course" class="hidden">
+ <button class="back" onclick="showPage('subjects')">← All subjects</button>
+ <div class="section-head"><div><span class="tag">UNDERGRADUATE COURSE</span><h2 id="courseTitle"></h2><p class="muted" id="courseDescription"></p></div></div>
+ <div class="grid" id="topicList"></div>
 </section>
 
 <section id="lessonPage" class="hidden">
-  <button class="btn secondary" onclick="showPage('subjects')">
-    ← Back to Subjects
-  </button>
-  <div id="lessonContent"></div>
+ <button class="back" onclick="openCourse(currentSubject)">← Back to subject</button>
+ <article class="lesson" id="lessonContent"></article>
 </section>
 
-<section id="searchPage" class="hidden">
-  <h2>Search Results</h2>
-  <div id="searchResults"></div>
-</section>
-
-<section id="notesPage" class="hidden">
-  <h2>My Notes & Drawing Pad</h2>
-  <p>Unlimited note pages saved in your browser.</p>
-
-  <div class="toolbar">
-    <button class="btn" onclick="newNote()">+ New Note</button>
-    <button class="btn secondary" onclick="exportNotes()">
-      Export Notes
-    </button>
-  </div>
-
-  <div class="notes-layout">
-    <div class="note-list" id="noteList"></div>
-    <div class="note-editor" id="noteEditor">
-      Select or create a note.
+<section id="notes" class="hidden">
+ <div class="section-head"><h2>My Notes</h2><button class="primary" onclick="newNote()">+ New Note</button></div>
+ <p class="muted">Create as many notes as you need. Type your notes or draw diagrams. Notes are saved in this browser on this device.</p>
+ <div id="notesArea">
+  <div class="note-list"><h3>Your pages</h3><div id="noteList"></div></div>
+  <div class="note-editor">
+   <input id="noteTitle" placeholder="Note title" oninput="saveCurrentNote()">
+   <textarea id="noteText" placeholder="Start typing your notes here..." oninput="saveCurrentNote()"></textarea>
+   <div class="draw-wrap">
+    <h3>Drawing pad</h3>
+    <div class="tools">
+     <label>Pen colour <input id="penColor" type="color" value="#222222" style="width:45px;padding:2px"></label>
+     <label>Pen size <input id="penSize" type="range" min="1" max="15" value="3" style="width:90px"></label>
+     <button class="secondary" onclick="clearCanvas()">Clear drawing</button>
+     <button class="secondary" onclick="downloadDrawing()">Save drawing</button>
     </div>
+    <canvas id="drawCanvas"></canvas>
+   </div>
+   <div class="tools">
+    <button class="primary" onclick="saveCurrentNote()">Save Note</button>
+    <button class="secondary" onclick="exportNotes()">Export Notes</button>
+    <button class="secondary" onclick="document.getElementById('importNotes').click()">Import Notes</button>
+    <input id="importNotes" type="file" accept=".json" hidden onchange="importNotes(event)">
+    <button class="secondary" onclick="deleteCurrentNote()">Delete Note</button>
+   </div>
+   <p class="muted" id="saveStatus">Notes save automatically.</p>
   </div>
+ </div>
 </section>
 
-<section id="chatPage" class="hidden">
-  <h2>VOLTAX Learning Chatbot</h2>
-  <p>
-    This chatbot searches the existing learning content
-    inside this website. It is not connected to external AI.
-  </p>
-
-  <div class="chat-box" id="chatBox">
-    <div class="msg bot">
-      Hello! Ask me about Physics, Chemistry, Biology,
-      Engineering, Programming or Medicine.
-    </div>
+<section id="chat" class="hidden">
+ <div class="section-head"><h2>VOLTAX Study Chatbot</h2></div>
+ <p class="muted">Ask questions about the lessons included in this website. This chatbot searches the website's existing content. It does not connect to an external AI service.</p>
+ <div class="chatbox">
+  <div class="chat-head">VOLTAX Learning Assistant · Offline</div>
+  <div class="chat-messages" id="chatMessages">
+   <div class="msg bot">Hello! Ask me about a subject or a lesson in the VOLTAX learning library.</div>
   </div>
-
-  <div class="chat-row">
-    <input id="chatInput"
-      placeholder="Ask a learning question..."
-      onkeydown="if(event.key==='Enter')sendChat()">
-    <button class="btn" onclick="sendChat()">Send</button>
+  <div class="chat-input">
+   <input id="chatInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendChat()">
+   <button class="primary" onclick="sendChat()">Send</button>
   </div>
+ </div>
 </section>
 
+<section id="about" class="hidden">
+ <div class="hero">
+  <h1>About VOLTAX Learning Hub</h1>
+  <p>VOLTAX is a learning website designed to make undergraduate-level science, engineering, computing and medical science concepts easier to explore.</p>
+  <h3>Website features</h3>
+  <ul>
+   <li>Undergraduate-level subject and topic library.</li>
+   <li>Simple explanations, examples and applications.</li>
+   <li>Search across the available lesson content.</li>
+   <li>Offline chatbot that searches the website's existing content.</li>
+   <li>Personal notes pages with typing and drawing tools.</li>
+   <li>Export and import notes for backup.</li>
+   <li>Responsive layout for mobile, laptop and desktop screens.</li>
+  </ul>
+  <p><b>Storage information:</b> Notes are stored locally in your browser. They are not automatically shared between devices. Export your notes regularly. Clearing browser site data, cookies or local storage may delete saved notes.</p>
+  <p><b>Medical information:</b> Medical lessons are for education only. They are not a substitute for qualified medical advice, diagnosis or treatment.</p>
+ </div>
+</section>
 </main>
-</div>
-
-<footer>
-  VOLTAX Learning Hub | Science • Technology • Engineering • Medicine
-</footer>
+<footer>© VOLTAX · Learn • Explore • Innovate</footer>
 
 <script>
-
-// SUBJECT DATABASE
-
 const subjects = [
-
 {
-id:"physics",
-name:"Physics",
-icon:"⚛️",
-desc:"Matter, energy, motion and forces.",
+id:"physics",name:"Physics",icon:"⚛️",level:"BSc / BTech",description:"Classical mechanics, electromagnetism, thermodynamics, optics and modern physics.",
 topics:[
-["Motion","Motion means change in position over time.","Example: A car moving along a road is in motion."],
-["Force","Force is a push or pull. Newton's second law is F = m × a.","Example: A 2 kg object accelerating at 3 m/s² experiences 6 N of force."],
-["Energy","Energy is the ability to do work. It includes kinetic and potential energy.","Example: A moving bicycle has kinetic energy."],
-["Electricity","Electricity involves electric charges. Ohm's law is V = I × R.","Example: 6 volts across 3 ohms produces 2 amperes."],
-["Waves","Waves transfer energy from one place to another.","Example: Sound travels through air as a mechanical wave."],
-["Thermodynamics","Thermodynamics studies heat, temperature and energy.","Example: Heat moves naturally from hot objects to colder surroundings."]
-]
-},
-
+["Classical Mechanics","Study of motion, forces, energy and momentum.","Mechanics describes how objects move and how forces change their motion. Newton's laws form the foundation of classical mechanics. A free-body diagram helps identify all forces acting on an object.","Newton's second law: F = ma. Momentum: p = mv. Kinetic energy: KE = ½mv².","A 2 kg object accelerates at 3 m/s². Net force = 2 × 3 = 6 N.","Vehicle acceleration, machine design, sports motion and satellite trajectories.","A 5 kg body experiences a net force of 20 N. Find its acceleration."],
+["Work, Energy and Power","Understand energy transfer and conservation.","Work is done when a force causes displacement. Energy is the ability to do work. Power measures how quickly work is done. In an isolated system, total energy is conserved.","Work: W = F s cosθ. Power: P = W/t. Gravitational potential energy: U = mgh.","A 10 N force moves a box 4 m in its direction. Work = 10 × 4 = 40 J.","Electric motors, lifting systems, braking and energy efficiency.","A 2 kg object is raised 5 m. Calculate its gain in potential energy using g = 9.8 m/s²."],
+["Rotational Dynamics","Analyse rotation, torque and angular motion.","Rotational motion describes objects turning about an axis. Torque is the turning effect of a force. Moment of inertia measures resistance to angular acceleration and depends on mass distribution.","Torque: τ = rF sinθ. Rotational law: τ = Iα. Angular momentum: L = Iω.","A 10 N force acts perpendicular to a 0.2 m spanner. Torque = 2 N m.","Engines, turbines, flywheels, gears and rotating machinery.","A torque of 12 N m acts on a body with I = 3 kg m². Find angular acceleration."],
+["Oscillations and Waves","Explore periodic motion and wave propagation.","An oscillation repeats around an equilibrium position. Simple harmonic motion occurs when restoring force is proportional to displacement and points toward equilibrium. Waves transfer energy without transporting matter overall.","For SHM: a = −ω²x. Period of spring: T = 2π√(m/k). Wave speed: v = fλ.","A wave has frequency 50 Hz and wavelength 2 m. Speed = 100 m/s.","Sound engineering, vibration analysis, seismic studies and communication.","A spring has k = 200 N/m and attached mass 2 kg. Calculate its period."],
+["Electrostatics","Study electric charges, fields and electric potential.","Electric charge produces an electric field. Like charges repel and unlike charges attract. Electric potential describes potential energy per unit charge. Conductors allow charges to move; insulators resist charge movement.","Coulomb's law: F = kq₁q₂/r². Electric field: E = F/q. Potential: V = W/q.","If 2 C of charge experiences 10 N force, electric field = 5 N/C.","Capacitors, electrostatic painting, sensors and electronic components.","What happens to electrostatic force when distance between two charges is doubled?"],
+["Electricity and Magnetism","Understand circuits and electromagnetic fields.","Electric current is the rate of flow of charge. Magnetic fields are produced by moving charges and currents. Changing magnetic flux can induce an electromotive force.","Ohm's law: V = IR. Power: P = VI. Magnetic force: F = qvB sinθ. Faraday's law: ε = −dΦB/dt.","A 6 Ω resistor connected to 12 V draws I = 12/6 = 2 A.","Generators, transformers, motors, power transmission and MRI systems.","A 4 Ω resistor carries 3 A. Find voltage and power."],
+["Thermodynamics","Study heat, temperature, work and energy conversion.","Thermodynamics relates heat, work and internal energy. The first law is conservation of energy. The second law explains why natural processes have a preferred direction and introduces entropy.","First law: ΔU = Q − W (work done by system). Ideal gas: PV = nRT. Efficiency = useful output/input.","A system absorbs 500 J heat and performs 200 J work. ΔU = 300 J.","Power plants, refrigeration, engines, chemical processing and climate science.","A gas absorbs 800 J heat and does 300 J work. Find its internal energy change."],
+["Optics and Modern Physics","Study light, lenses, interference and quantum ideas.","Geometrical optics models light using rays. Wave optics explains interference and diffraction. Quantum physics describes energy and matter at atomic scales, where classical models are insufficient.","Lens equation: 1/f = 1/v − 1/u (Cartesian convention). Photon energy: E = hf. de Broglie wavelength: λ = h/p.","A photon with frequency 6 × 10¹⁴ Hz has energy E = hf.","Cameras, microscopes, lasers, fibre optics, solar cells and medical imaging.","Calculate the energy of a photon with frequency 5 × 10¹⁴ Hz."]
+]},
 {
-id:"chemistry",
-name:"Chemistry",
-icon:"🧪",
-desc:"Atoms, molecules and chemical reactions.",
+id:"chemistry",name:"Chemistry",icon:"🧪",level:"BSc / BTech",description:"Atomic structure, bonding, reactions, physical chemistry and analytical methods.",
 topics:[
-["Atoms","Atoms are the basic units of chemical elements.","Example: Carbon atoms have 6 protons."],
-["Periodic Table","The periodic table arranges elements by atomic number.","Example: Sodium and potassium belong to the same group."],
-["Chemical Reactions","Chemical reactions convert reactants into products.","Example: 2H2 + O2 → 2H2O."],
-["Acids and Bases","Acids and bases have different chemical properties. pH describes acidity and alkalinity.","Example: Lemon juice is acidic."],
-["Organic Chemistry","Organic chemistry mainly studies carbon compounds.","Example: Ethanol is an organic compound."]
-]
-},
-
+["Atomic Structure","Understand atoms, electrons and quantum numbers.","An atom contains a nucleus of protons and neutrons surrounded by electrons. Quantum mechanics describes electrons using orbitals rather than fixed planetary paths. Electron configuration explains chemical behaviour.","Energy of photon: E = hν. Maximum electrons in shell = 2n². Atomic number = number of protons.","Carbon has atomic number 6 and electron configuration 1s² 2s² 2p².","Semiconductors, spectroscopy, materials design and chemical analysis.","Write the electron configuration of oxygen (atomic number 8)."],
+["Chemical Bonding","Study ionic, covalent and metallic bonding.","Atoms form bonds to reach more stable electronic arrangements. Ionic bonds involve electron transfer and electrostatic attraction. Covalent bonds involve shared electron pairs. Metallic bonding involves delocalised electrons.","Formal charge = valence electrons − nonbonding electrons − ½(bonding electrons).","Sodium transfers one electron to chlorine, producing Na⁺ and Cl⁻ in sodium chloride.","Drug design, crystal materials, polymers and electronics.","Explain why water is a polar molecule."],
+["Chemical Thermodynamics","Analyse energy changes in chemical reactions.","Chemical thermodynamics predicts energy and spontaneity. Enthalpy measures heat change at constant pressure. Entropy measures energy dispersal. Gibbs free energy combines enthalpy and entropy to assess spontaneity at constant temperature and pressure.","ΔG = ΔH − TΔS. At constant T and P, ΔG < 0 indicates a spontaneous process.","If ΔH = −100 kJ/mol, TΔS = 20 kJ/mol, then ΔG = −120 kJ/mol.","Fuel cells, batteries, industrial synthesis and reaction optimisation.","Calculate ΔG when ΔH = 40 kJ/mol and TΔS = 60 kJ/mol."],
+["Chemical Kinetics","Study reaction rates and mechanisms.","Chemical kinetics examines how fast reactions occur and how concentration, temperature and catalysts affect rates. A reaction mechanism is a sequence of elementary steps. A catalyst provides an alternative pathway with lower activation energy.","For a first-order reaction: ln([A]₀/[A]t) = kt. Half-life: t½ = 0.693/k.","A catalyst increases reaction rate without being consumed overall in the reaction.","Pharmaceutical stability, industrial reactors, food preservation and pollution control.","What happens to reaction rate when temperature increases, generally?"],
+["Acids, Bases and Equilibrium","Understand pH, buffers and chemical equilibrium.","Acids donate protons in the Brønsted–Lowry model; bases accept protons. At equilibrium, forward and reverse reaction rates are equal. Buffers resist changes in pH when small amounts of acid or base are added.","pH = −log₁₀[H⁺]. For aA + bB ⇌ cC + dD, Kc = [C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ.","If [H⁺] = 10⁻³ mol/L, pH = 3.","Blood pH regulation, water treatment, chemical manufacturing and analytical chemistry.","Find the pH of a solution with [H⁺] = 10⁻⁵ mol/L."],
+["Organic Chemistry","Study carbon compounds and reaction pathways.","Organic chemistry studies carbon-containing compounds. Functional groups determine many chemical properties and reactions. Reaction mechanisms explain electron movement and how products form.","Common groups: alcohol (−OH), aldehyde (−CHO), ketone (>C=O), carboxylic acid (−COOH), amine (−NH₂).","Ethanol contains an alcohol group; ethanoic acid contains a carboxylic acid group.","Medicines, plastics, fuels, dyes, food chemistry and biomolecules.","Identify the functional group present in CH₃COOH."],
+["Electrochemistry","Explore redox reactions and electrochemical cells.","Oxidation is loss of electrons; reduction is gain of electrons. Electrochemical cells convert chemical energy into electrical energy or use electricity to drive chemical change.","Ecell = Ecathode − Eanode. Faraday relation: Q = It. ΔG = −nFEcell.","A battery produces electricity through spontaneous redox reactions at its electrodes.","Batteries, electroplating, corrosion prevention and hydrogen production.","A current of 2 A flows for 10 minutes. Calculate charge transferred."],
+["Analytical Chemistry","Learn how to identify and measure substances.","Analytical chemistry determines what substances are present and how much is present. Titration, chromatography and spectroscopy are widely used quantitative and qualitative techniques.","Molarity: M = moles/volume (L). Dilution: M₁V₁ = M₂V₂.","To prepare 1 L of 0.1 M solution, 0.1 mole of solute is required.","Water testing, pharmaceutical quality control, food safety and forensic science.","How many moles are present in 500 mL of a 2 M solution?"]
+]},
 {
-id:"biology",
-name:"Biology",
-icon:"🧬",
-desc:"Cells, genetics, plants and living organisms.",
+id:"biology",name:"Biology",icon:"🧬",level:"BSc",description:"Cell biology, genetics, molecular biology, evolution and physiology.",
 topics:[
-["Cells","The cell is the basic unit of life.","Example: Human body tissues contain specialised cells."],
-["DNA","DNA stores hereditary information.","Example: DNA contributes to inherited characteristics."],
-["Photosynthesis","Plants use sunlight to convert carbon dioxide and water into sugars and oxygen.","Example: Green leaves perform photosynthesis."],
-["Human Body","The human body contains many interconnected systems.","Example: The circulatory system transports blood."]
-]
-},
-
+["Cell Biology","Study cell structure and cellular functions.","The cell is the basic structural and functional unit of life. Prokaryotic cells lack a membrane-bound nucleus. Eukaryotic cells contain a nucleus and specialised organelles. Membranes regulate movement of materials.","Cell membrane: selectively permeable phospholipid bilayer. ATP is a major cellular energy carrier.","Mitochondria produce much of the ATP used by many eukaryotic cells.","Biotechnology, cancer research, tissue engineering and medicine.","Compare prokaryotic and eukaryotic cells."],
+["Molecular Biology","Understand DNA, RNA and protein synthesis.","DNA stores genetic information. During transcription, a gene's DNA sequence is copied into RNA. During translation, ribosomes use messenger RNA to assemble amino acids into a protein.","Central dogma: DNA → RNA → Protein. A codon consists of three RNA nucleotides.","An mRNA codon can specify an amino acid or a translation stop signal.","Genetic testing, vaccines, biotechnology and molecular diagnostics.","What is the role of messenger RNA?"],
+["Genetics and Inheritance","Study genes, chromosomes and inheritance patterns.","Genes are DNA sequences that influence traits. Alleles are alternative forms of a gene. Mendelian genetics describes inheritance patterns, while modern genetics also studies gene interactions and complex traits.","For a simple Aa × Aa cross, genotype ratio is 1 AA : 2 Aa : 1 aa.","If A is dominant, the expected phenotype ratio in a simple monohybrid cross is 3:1.","Plant breeding, genetic counselling, disease research and personalised medicine.","Cross two heterozygous individuals Aa × Aa and give the genotype ratio."],
+["Evolution and Natural Selection","Understand how populations change over generations.","Evolution is change in heritable characteristics of populations across generations. Natural selection occurs when heritable variations affect survival or reproductive success. Mutation and genetic drift also contribute to evolution.","Hardy–Weinberg model: p² + 2pq + q² = 1, where p + q = 1.","Bacteria with resistance genes can become more common when antibiotics select for resistant variants.","Conservation biology, epidemiology, agriculture and evolutionary research.","Name two mechanisms of evolution other than natural selection."],
+["Human Physiology","Study how organ systems maintain body function.","Physiology examines how cells, tissues and organs work. Homeostasis maintains internal conditions within ranges compatible with life. The nervous and endocrine systems coordinate many physiological responses.","Negative feedback counteracts a change; positive feedback amplifies a process.","When body temperature rises, sweating helps increase heat loss.","Clinical medicine, sports science, rehabilitation and biomedical engineering.","Explain how negative feedback helps regulate body temperature."],
+["Microbiology","Study bacteria, viruses, fungi and microorganisms.","Microbiology investigates microscopic life and infectious agents. Bacteria are cellular organisms; viruses require host cells to replicate. Microbes can be beneficial, harmful or neutral to humans and ecosystems.","Bacterial growth can be represented by N = N₀ × 2ⁿ during ideal doubling conditions.","Yeast is used in fermentation to produce carbon dioxide and ethanol.","Vaccines, food production, antibiotics, biotechnology and wastewater treatment.","Give one difference between bacteria and viruses."],
+["Ecology","Study organisms and their environment.","Ecology examines relationships between organisms and their physical environment. Energy flows through food chains and food webs, while nutrients cycle through ecosystems.","Energy transfer between trophic levels is often limited; the 10% rule is a simplified ecological model, not a universal law.","Plants capture solar energy; herbivores obtain energy by eating plants.","Wildlife conservation, agriculture, climate research and environmental planning.","Explain the difference between a food chain and a food web."],
+["Biotechnology","Apply biological systems to useful products and processes.","Biotechnology uses cells, enzymes and biological information to develop products. Recombinant DNA technology combines DNA sequences from different sources. CRISPR-based systems can make targeted changes to genetic material.","PCR cycles include denaturation, primer annealing and extension.","Insulin can be produced using genetically engineered microorganisms.","Diagnostics, medicines, crop improvement, industrial enzymes and biofuels.","What is the purpose of PCR?"]
+]},
 {
-id:"mathematics",
-name:"Mathematics",
-icon:"📐",
-desc:"Numbers, algebra, geometry and calculus.",
+id:"mathematics",name:"Mathematics",icon:"📐",level:"BSc / BTech",description:"Calculus, linear algebra, differential equations, probability and numerical methods.",
 topics:[
-["Arithmetic","Arithmetic uses addition, subtraction, multiplication and division.","Example: 25% of 200 is 50."],
-["Algebra","Algebra uses letters and symbols to represent numbers.","Example: x + 5 = 12, so x = 7."],
-["Geometry","Geometry studies shapes, angles and measurements.","Example: Triangle area = 1/2 × base × height."],
-["Calculus","Calculus studies rates of change and accumulation.","Example: The derivative of x² is 2x."]
-]
-},
-
+["Differential Calculus","Study rates of change and derivatives.","A derivative measures the instantaneous rate of change of a function. Geometrically, it is the slope of the tangent to a curve. Differentiation is used in optimisation and modelling.","d(xⁿ)/dx = nxⁿ⁻¹. Product rule: (uv)' = u'v + uv'.","If s(t) = t², velocity v(t) = ds/dt = 2t.","Motion analysis, optimisation, economics, control systems and machine learning.","Differentiate f(x) = 3x² + 2x + 5."],
+["Integral Calculus","Understand accumulation, area and integration.","Integration reverses differentiation and measures accumulation. Definite integrals can represent area under a curve, total distance from velocity, or accumulated quantities.","∫xⁿ dx = xⁿ⁺¹/(n+1) + C, for n ≠ −1. Fundamental theorem links differentiation and integration.","∫₀² 3x² dx = [x³]₀² = 8.","Volume calculations, electrical charge, probability and engineering analysis.","Evaluate ∫₀³ 2x dx."],
+["Linear Algebra","Study vectors, matrices and linear transformations.","Linear algebra studies vector spaces, matrices and systems of linear equations. Matrices represent transformations and are central to computational methods.","For a 2×2 matrix [[a,b],[c,d]], determinant = ad − bc.","The system x + y = 5 and x − y = 1 has solution x = 3, y = 2.","Computer graphics, robotics, structural analysis and data science.","Find the determinant of [[2,3],[1,4]]."],
+["Differential Equations","Model systems that change with time or position.","A differential equation relates an unknown function to its derivatives. It can describe population growth, electrical circuits, heat transfer and mechanical vibration.","Example: dy/dx = ky has solution y = Ceᵏˣ. A second-order equation may model mass-spring motion.","If dy/dt = 2y and y(0)=3, then y(t)=3e²ᵗ.","Control systems, fluid mechanics, epidemiology and engineering models.","What type of physical system can a second-order differential equation describe?"],
+["Probability and Statistics","Analyse uncertainty and data.","Probability quantifies uncertainty. Statistics uses data to describe populations, estimate parameters and test hypotheses. A random variable assigns numerical values to outcomes.","P(A) = favourable outcomes/total equally likely outcomes. Mean = Σx/n. Variance = average squared deviation from mean.","For values 2, 4 and 6, mean = 4.","Quality control, clinical trials, finance, research and artificial intelligence.","Find the mean of 5, 7, 8 and 10."],
+["Complex Numbers","Extend real numbers to solve more equations.","A complex number has real and imaginary parts, written z = a + bi, where i² = −1. Complex numbers are especially useful for oscillating systems and alternating-current circuits.","For z = a + bi, modulus |z| = √(a²+b²).","The square root of −9 is 3i.","AC circuit analysis, signal processing, control engineering and applied mathematics.","Find the modulus of 3 + 4i."],
+["Numerical Methods","Solve mathematical problems using computation.","Numerical methods approximate solutions when exact analytical solutions are difficult or unavailable. Accuracy, convergence and numerical stability are important.","Newton–Raphson: xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ).","For f(x)=x²−2, starting at x=1 gives the next estimate 1.5.","Engineering simulation, scientific computing, optimisation and weather modelling.","Why are numerical methods useful when an exact solution is difficult?"],
+["Discrete Mathematics","Study logic, sets, graphs and algorithms.","Discrete mathematics deals with distinct objects rather than continuous quantities. It provides foundations for computer science, digital logic, algorithms and network theory.","A graph consists of vertices and edges. A proposition is a statement that is true or false.","A road network can be represented as a graph with junctions as vertices and roads as edges.","Computer algorithms, cybersecurity, networks and database design.","What is the difference between a vertex and an edge in graph theory?"]
+]},
 {
-id:"computer",
-name:"Computer Science",
-icon:"💻",
-desc:"Programming, computers, software and networks.",
+id:"computer",name:"Computer Science",icon:"💻",level:"BCA / BSc / BTech",description:"Programming, data structures, algorithms, databases, networks and AI.",
 topics:[
-["Computer Basics","Computers receive input, process information and produce output.","Example: A keyboard provides input."],
-["Programming","Programming means writing instructions for computers.","Example: JavaScript can respond to button clicks."],
-["HTML","HTML creates the structure of websites.","Example: HTML uses headings, paragraphs and buttons."],
-["CSS","CSS controls website appearance.","Example: CSS changes colours, spacing and layout."],
-["JavaScript","JavaScript adds functionality to websites.","Example: JavaScript can calculate values."],
-["Algorithms","An algorithm is a sequence of steps to solve a problem.","Example: A sorting algorithm arranges numbers."]
-]
-},
-
+["Programming Fundamentals","Learn variables, data types, conditions, loops and functions.","A program is a sequence of instructions executed by a computer. Variables store values. Conditions choose between paths, loops repeat instructions and functions organise reusable logic.","Example JavaScript: let total = 10 + 20; console.log(total);","A loop can calculate the sum of numbers from 1 to 100 without writing 100 separate statements.","Software development, automation, websites and data processing.","Write an algorithm to find the larger of two numbers."],
+["Data Structures","Organise data for efficient access and modification.","Data structures define how information is stored and organised. Arrays store indexed elements, linked lists connect nodes, stacks use last-in-first-out order and queues use first-in-first-out order.","Stack operations: push and pop. Queue operations: enqueue and dequeue.","A browser's back history can be modelled using a stack.","Operating systems, databases, compilers and application software.","Which data structure follows FIFO order?"],
+["Algorithms and Complexity","Design and analyse efficient solutions.","An algorithm is a finite sequence of steps for solving a problem. Complexity describes how resource use grows with input size. Big-O notation expresses an upper-bound growth rate in common analysis.","Linear search: O(n). Binary search on sorted data: O(log n).","For 1,024 sorted entries, binary search needs roughly 10 halving steps in the ideal case.","Search engines, route planning, optimisation and large-scale computing.","Why must data be sorted before applying ordinary binary search?"],
+["Object-Oriented Programming","Understand classes, objects and reusable software design.","Object-oriented programming organises software around objects that combine data and behaviour. Encapsulation, inheritance, abstraction and polymorphism are common OOP principles.","A class defines a structure; an object is an instance of that class.","A Vehicle class can define common properties, while Car and Bike classes provide specialised behaviour.","Enterprise software, games, mobile apps and large codebases.","Explain the difference between a class and an object."],
+["Database Management Systems","Store, retrieve and manage structured data.","A database management system stores data and provides controlled access. Relational databases organise data into tables. SQL is used to query and modify relational data.","SQL example: SELECT name FROM students WHERE marks > 80; Primary keys uniquely identify rows; foreign keys link tables.","A college database can store students, courses and enrolments in related tables.","Banking, inventory, hospital records, e-commerce and business systems.","What is the purpose of a primary key?"],
+["Computer Networks","Understand communication between connected devices.","A computer network allows devices to exchange data. Protocols define communication rules. The OSI model describes networking in seven conceptual layers; TCP/IP is the practical protocol suite used on the internet.","IP identifies network interfaces; TCP provides reliable ordered delivery; DNS maps domain names to IP addresses.","When a website opens, DNS helps locate the server associated with its domain name.","Internet, cloud services, video calls, IoT and enterprise systems.","What is the main role of DNS?"],
+["Operating Systems","Study processes, memory and system resources.","An operating system manages hardware and provides services to applications. It schedules processes, manages memory, handles files and controls device access.","A process is a running program. Virtual memory provides an abstraction of memory beyond physical RAM.","A scheduler shares CPU time among multiple running processes.","Desktop computers, servers, smartphones and embedded systems.","What is the difference between a process and a program?"],
+["Artificial Intelligence and Machine Learning","Understand systems that learn patterns from data.","Artificial intelligence develops systems that perform tasks associated with intelligent behaviour. Machine learning is a branch of AI that learns patterns from data. Models must be evaluated on data they did not train on.","Supervised learning uses labelled examples. Classification predicts categories; regression predicts numerical values.","A model can learn from labelled email examples to classify messages as spam or not spam.","Medical image analysis, recommendation systems, forecasting and robotics.","Explain the difference between classification and regression."]
+]},
 {
-id:"electrical",
-name:"Electrical Engineering",
-icon:"⚡",
-desc:"Circuits, motors, power and electronics.",
+id:"electrical",name:"Electrical Engineering",icon:"⚡",level:"BTech",description:"Circuit theory, machines, power systems, control and electrical measurements.",
 topics:[
-["Electrical Circuits","Circuits provide a closed path for electrical current.","Example: A battery connected to a bulb forms a simple circuit."],
-["Voltage","Voltage is electrical potential difference.","Example: A 12V battery supplies 12 volts."],
-["Current","Current is the flow of electric charge.","Example: Current is measured in amperes."],
-["Resistance","Resistance opposes current flow.","Example: A resistor limits current in a circuit."],
-["Motors","Electric motors convert electrical energy into mechanical energy.","Example: Electric vehicle motors rotate the wheels."],
-["Generators","Generators convert mechanical energy into electrical energy.","Example: Power stations use generators."]
-]
-},
-
+["Circuit Theory","Analyse voltage, current, resistance and electrical networks.","Circuit theory studies electrical quantities and the relationships between components. Kirchhoff's current law follows charge conservation at a node; Kirchhoff's voltage law follows energy conservation around a loop.","Ohm's law: V = IR. KCL: sum of currents entering a node equals sum leaving. KVL: algebraic sum of loop voltages is zero.","A 12 V source across a 6 Ω resistor gives 2 A current.","Power supplies, wiring, electronic devices and industrial installations.","A 24 V supply is connected to 8 Ω. Calculate current and power."],
+["Electrical Machines","Study motors, generators and transformers.","Electrical machines convert energy between electrical and mechanical forms or transfer electrical energy between circuits. Motors produce mechanical output; generators produce electrical output; transformers change AC voltage levels.","Ideal transformer: V₁/V₂ = N₁/N₂. Electrical power: P = VI for DC.","A transformer with a 2:1 turns ratio ideally halves secondary voltage.","EVs, industrial drives, power stations and distribution networks.","A transformer has 500 primary turns and 100 secondary turns. Find the voltage ratio."],
+["Power Systems","Understand generation, transmission and distribution.","Power systems deliver electricity from generating stations to consumers. They include generators, transformers, transmission lines, substations and distribution networks. Protection systems detect faults and isolate affected sections.","Three-phase real power: P = √3 V_L I_L cosφ for balanced systems.","High transmission voltage reduces current for a given power and can reduce line losses.","National grids, renewable energy integration and industrial power supply.","Why is electricity transmitted at high voltage?"],
+["Control Systems","Model and control dynamic systems.","A control system uses feedback or open-loop commands to make a system behave as desired. Feedback compares output with a reference and uses the error to adjust input. Stability and response speed are key design concerns.","Transfer function: G(s)=Output(s)/Input(s) under zero initial conditions. Error = reference − measured output.","A thermostat measures room temperature and switches heating to reduce the difference from the setpoint.","Robotics, motor speed control, aircraft autopilots and process plants.","What is the purpose of feedback in a closed-loop control system?"],
+["Electrical Measurements","Measure electrical quantities accurately and safely.","Electrical measurement uses instruments and sensors to determine voltage, current, power, energy and resistance. Instrument range, calibration, loading effect and measurement uncertainty affect results.","Power factor = real power/apparent power. Energy = power × time.","An energy meter records electrical energy used by a household in kilowatt-hours.","Testing laboratories, power utilities, industrial maintenance and energy audits.","What does a wattmeter measure?"],
+["Power Electronics","Control and convert electrical power using semiconductor devices.","Power electronics uses switching devices such as diodes, MOSFETs and IGBTs to convert and control electrical energy. Converters include rectifiers, inverters and DC–DC converters.","Rectifier: AC to DC. Inverter: DC to AC. Chopper: DC to controlled DC.","An inverter converts battery DC into AC for an AC motor drive.","EV chargers, solar inverters, motor drives and UPS systems.","Which converter changes DC power into AC power?"],
+["Renewable Energy Systems","Study solar, wind and other renewable power technologies.","Renewable energy systems convert naturally replenished resources into useful energy. Solar photovoltaic cells convert light into electrical energy. Wind turbines convert wind energy into mechanical rotation and then electricity.","Electrical power: P = VI. Solar output depends on irradiance, panel area, efficiency and operating conditions.","A solar installation may feed a building, charge a battery or export power to the grid.","Rooftop solar, wind farms, microgrids and energy storage.","Name two factors that influence solar panel output."],
+["Electrical Safety and Protection","Understand electrical hazards and protective systems.","Electrical safety aims to prevent shock, burns, fires and equipment damage. Earthing, insulation, circuit breakers, fuses and residual-current protection reduce risks when correctly selected and installed.","Power dissipated in resistance: P = I²R. Protective-device ratings must match system design and applicable standards.","A correctly selected circuit breaker disconnects a circuit during an overcurrent fault.","Buildings, factories, EV workshops and electrical installations.","Why should electrical equipment be isolated before maintenance?"]
+]},
 {
-id:"mechanical",
-name:"Mechanical Engineering",
-icon:"⚙️",
-desc:"Machines, engines and manufacturing.",
+id:"mechanical",name:"Mechanical Engineering",icon:"⚙️",level:"BTech",description:"Engineering mechanics, thermodynamics, manufacturing, machine design and fluids.",
 topics:[
-["Engineering Mechanics","Engineering mechanics studies forces and motion.","Example: A lever helps lift heavy loads."],
-["Thermodynamics","Studies heat and energy conversion.","Example: Engines convert heat energy into mechanical work."],
-["Fluid Mechanics","Studies liquids and gases in motion.","Example: Water flowing through a pipe."],
-["Machine Design","Machine design develops safe and reliable mechanical components.","Example: Designing a shaft for an electric motor."],
-["Automobile Engineering","Studies vehicles, engines, brakes and suspension systems.","Example: Electric vehicles use traction motors."]
-]
-},
-
+["Engineering Mechanics","Apply forces, moments and equilibrium to engineering systems.","Engineering mechanics studies forces and their effects. Statics analyses bodies in equilibrium; dynamics analyses motion. Free-body diagrams help convert physical situations into equations.","Equilibrium in 2D: ΣFx=0, ΣFy=0, ΣM=0. Moment = force × perpendicular distance.","A simply supported beam is analysed by balancing vertical forces and moments.","Structures, machines, lifting equipment and vehicle design.","A beam carries a 100 N load at its centre. What total support reaction is required in a symmetric arrangement?"],
+["Strength of Materials","Study stress, strain and deformation.","Strength of materials predicts how components deform and whether they fail under loads. Stress is internal force per unit area; strain is relative deformation. Material behaviour depends on load, geometry and temperature.","Normal stress: σ = F/A. Strain: ε = ΔL/L. Young's modulus: E = σ/ε in the linear elastic range.","A 1,000 N tensile force acts on a 100 mm² area. Stress = 10 N/mm².","Shafts, beams, vehicle frames, bridges and pressure vessels.","Calculate stress when 2,000 N acts on an area of 200 mm²."],
+["Thermal Engineering","Apply thermodynamics to engines and refrigeration.","Thermal engineering studies heat transfer and energy conversion. Heat engines convert heat into work; refrigerators move heat from a low-temperature region to a high-temperature region using work input.","Thermal efficiency = work output/heat input. Coefficient of performance for refrigerator = cooling effect/work input.","An engine that receives 1,000 J heat and produces 300 J work has 30% efficiency.","IC engines, HVAC, power plants, refrigeration and thermal management.","An engine receives 2,000 J and delivers 500 J work. Calculate efficiency."],
+["Fluid Mechanics","Study liquids and gases at rest and in motion.","Fluid mechanics examines pressure, flow, viscosity and forces in fluids. Fluid statics deals with fluids at rest; fluid dynamics analyses moving fluids. Conservation of mass and energy are central principles.","Continuity for incompressible flow: A₁v₁=A₂v₂. Bernoulli: P + ½ρv² + ρgh = constant along an ideal streamline.","When a pipe narrows, fluid speed increases if flow rate remains constant.","Pumps, turbines, aircraft, pipelines and hydraulic systems.","A pipe area halves while flow rate remains constant. What happens to average speed?"],
+["Manufacturing Processes","Understand how raw materials become components.","Manufacturing processes shape, join and finish materials. Casting pours molten material into a mould; machining removes material; forming changes shape; additive manufacturing builds parts layer by layer.","Machining material removal rate depends on cutting conditions and tool geometry. Process selection depends on material, shape, tolerance, cost and production volume.","A lathe rotates a workpiece while a cutting tool removes material to create a cylindrical part.","Automotive parts, appliances, aerospace components and industrial production.","Give one difference between casting and machining."],
+["Machine Design","Design safe and functional mechanical components.","Machine design selects geometry, material and dimensions so components perform under expected loads. Designers consider stress, fatigue, wear, reliability, manufacturing and safety factors.","Factor of safety = failure strength/allowable working stress (for the chosen failure criterion). Shaft torque relates to power by P = Tω.","A shaft transmitting torque must be sized to limit shear stress and excessive twist.","Gearboxes, shafts, bearings, brakes and mechanical drives.","Why is a factor of safety used in machine design?"],
+["Heat Transfer","Study conduction, convection and radiation.","Heat moves through solids by conduction, through moving fluids by convection and through electromagnetic waves by radiation. Real systems often combine all three modes.","Fourier conduction: Q̇ = kAΔT/L. Newton cooling: Q̇ = hA(Ts−T∞).","A metal pan conducts heat from a stove to the food inside.","Heat exchangers, electronics cooling, building insulation and engines.","Name the three basic modes of heat transfer."],
+["Automotive Engineering","Study vehicle systems and propulsion.","Automotive engineering combines mechanical, electrical and control systems. Key systems include powertrain, braking, steering, suspension, thermal management and vehicle safety. Electric vehicles use batteries, power electronics and electric motors.","Vehicle power at wheels depends on tractive force and speed: P = Fv. Battery energy is often measured in kWh.","Regenerative braking converts some vehicle kinetic energy into electrical energy during deceleration.","Cars, electric two-wheelers, commercial vehicles and mobility systems.","What is the purpose of regenerative braking in an electric vehicle?"]
+]},
 {
-id:"civil",
-name:"Civil Engineering",
-icon:"🏗️",
-desc:"Buildings, roads, bridges and construction.",
+id:"civil",name:"Civil Engineering",icon:"🏗️",level:"BTech",description:"Structures, geotechnical engineering, surveying, transport and water resources.",
 topics:[
-["Structural Engineering","Studies structures and their ability to withstand loads.","Example: Designing a bridge."],
-["Concrete","Concrete is widely used in construction.","Example: Reinforced concrete uses steel bars."],
-["Surveying","Surveying measures land and positions.","Example: Measuring a building site."],
-["Geotechnical Engineering","Studies soil and foundations.","Example: Testing soil before constructing a building."]
-]
-},
-
+["Engineering Surveying","Measure positions, distances, angles and elevations.","Surveying determines the relative positions of points on or near Earth's surface. Measurements support maps, construction setting-out and land records. Accuracy and coordinate reference systems matter.","Levelling: height of instrument = reduced level + backsight; new reduced level = height of instrument − foresight.","A surveyor uses a level and staff to determine differences in ground elevation.","Road alignment, building construction, mapping and land development.","What is the purpose of a benchmark in levelling?"],
+["Structural Analysis","Analyse forces and deformation in structures.","Structural analysis predicts reactions, internal forces, deflections and stability in beams, trusses and frames. Equilibrium and compatibility conditions are used to solve structures.","Equilibrium: ΣFx=0, ΣFy=0, ΣM=0. Bending stress for a simple elastic beam: σ = My/I.","A truss transfers loads through axial tension and compression in its members.","Buildings, bridges, towers and industrial structures.","What is the difference between tension and compression?"],
+["Reinforced Concrete Design","Understand concrete and steel composite behaviour.","Concrete is strong in compression but comparatively weak in tension. Reinforcing steel carries tensile forces and improves ductility. Design must follow applicable codes, load combinations, durability and detailing rules.","Basic concept: concrete resists much of the compression; reinforcement carries tensile demand. Actual design uses code-based limit-state checks.","A reinforced concrete beam uses steel bars in regions where tensile stresses are expected.","Buildings, bridges, foundations and retaining structures.","Why is steel reinforcement placed in a concrete beam?"],
+["Geotechnical Engineering","Study soil properties and foundation behaviour.","Geotechnical engineering examines soil and rock as engineering materials. Soil classification, shear strength, compressibility, permeability and groundwater conditions influence foundation design.","Effective stress: σ' = σ − u, where σ is total stress and u is pore-water pressure.","A foundation transfers structural loads to soil while controlling settlement and bearing failure.","Building foundations, embankments, tunnels, dams and retaining walls.","What is meant by effective stress in soil mechanics?"],
+["Transportation Engineering","Plan and design roads and transport systems.","Transportation engineering studies movement of people and goods. Road design considers traffic volume, speed, alignment, pavement, drainage and safety. Transport planning also considers public transport and active mobility.","Traffic flow relation: q = k v, where q is flow, k density and v mean speed under consistent units.","A traffic survey helps estimate peak-hour demand at an intersection.","Highways, urban roads, public transport and traffic management.","What information can an origin-destination survey provide?"],
+["Environmental Engineering","Manage water, wastewater, waste and pollution.","Environmental engineering applies science and engineering to protect public health and ecosystems. Water treatment removes contaminants; wastewater treatment reduces pollutants before discharge or reuse.","BOD is a measure of oxygen consumed by microorganisms while decomposing biodegradable organic matter under defined test conditions.","A wastewater plant may use screening, biological treatment and disinfection.","Water supply, sewage systems, solid waste and pollution control.","Why is wastewater treated before being released into a river?"],
+["Hydrology and Water Resources","Study rainfall, runoff, rivers and water management.","Hydrology examines water movement through the atmosphere, land and subsurface. Water-resources engineering plans storage, conveyance, flood management and sustainable allocation.","Runoff depends on rainfall, infiltration, land cover, slope and catchment characteristics. Rational method: Q = C i A with consistent units and assumptions.","A reservoir stores excess wet-season water for later supply and irrigation.","Dams, drainage, irrigation, flood forecasting and water supply.","Name two factors that influence runoff from a catchment."],
+["Construction Management","Plan time, cost, quality and safety on projects.","Construction management coordinates labour, materials, equipment, contracts, schedules and site safety. Project controls track progress and manage risks and changes.","Critical path method identifies the longest-duration path through a project network; activities on it have zero total float under the basic model.","A construction schedule sequences excavation, foundations, structural work and finishing.","Buildings, roads, infrastructure and industrial projects.","What is the purpose of a critical path in project scheduling?"]
+]},
 {
-id:"chemical",
-name:"Chemical Engineering",
-icon:"🏭",
-desc:"Chemical processes and industrial production.",
+id:"chemical",name:"Chemical Engineering",icon:"🏭",level:"BTech",description:"Mass and energy balances, transport processes, reactors and process control.",
 topics:[
-["Process Engineering","Designs processes to manufacture products.","Example: Chemical production plants."],
-["Mass Balance","Tracks material entering and leaving a process.","Example: Calculating water input and output."],
-["Heat Transfer","Studies how heat moves between materials.","Example: Industrial heat exchangers."],
-["Separation","Separates different components of mixtures.","Example: Distillation."]
-]
-},
-
+["Material and Energy Balances","Account for mass and energy entering and leaving processes.","Material balances apply conservation of mass to a process. Energy balances account for heat, work and energy carried by material streams. A clearly defined system boundary is essential.","At steady state with no accumulation: input = output. Energy balance: energy in − energy out = accumulation (with sign convention).","A mixing tank receives two liquid streams; total mass flow out equals total mass flow in at steady state if there is no accumulation or reaction.","Chemical plants, food processing, water treatment and process design.","A process receives 10 kg/h and 15 kg/h feed. With no accumulation or loss, what is outlet mass flow?"],
+["Fluid Flow Operations","Understand pumps, pipes and fluid transport.","Chemical plants move liquids and gases through pipes, valves and equipment. Pressure drop depends on flow rate, fluid properties, pipe geometry and fittings. Pumps add energy to liquid flow.","Continuity: Q = Av. Reynolds number: Re = ρvD/μ. It helps characterise flow regime in pipes.","A centrifugal pump moves water from a storage tank to a process unit.","Pipelines, pumping stations, chemical plants and cooling systems.","What does Reynolds number help engineers estimate?"],
+["Heat Transfer Operations","Design heating, cooling and heat exchangers.","Heat transfer equipment controls process temperature. Heat exchangers transfer energy between streams, often without mixing them. Design depends on heat duty, temperature differences, flow arrangement and fouling.","Q̇ = U A ΔTlm, where U is overall heat-transfer coefficient and ΔTlm is log-mean temperature difference.","A shell-and-tube exchanger cools a hot process stream using cooling water.","Refineries, food plants, chemical reactors and power generation.","What is the function of a heat exchanger?"],
+["Mass Transfer Operations","Study diffusion and separation processes.","Mass transfer occurs when a species moves because of a concentration or chemical-potential difference. Distillation separates components using volatility differences; absorption transfers a component into a liquid solvent.","Fick's first law: J = −D(dC/dx). Distillation relies on vapour-liquid equilibrium.","A distillation column separates a mixture into streams enriched in more volatile and less volatile components.","Petrochemicals, gas treatment, solvent recovery and pharmaceuticals.","What property difference makes distillation useful for separating liquids?"],
+["Chemical Reaction Engineering","Design and analyse chemical reactors.","Reaction engineering links chemical kinetics with reactor flow and heat transfer. Common ideal reactor models include batch, continuous stirred-tank and plug-flow reactors. Real reactor design considers mixing, residence time and heat effects.","Batch: composition changes with time. CSTR: ideally well mixed. PFR: composition changes along reactor length.","A continuous stirred-tank reactor is used when continuous feed and well-mixed operation are suitable.","Fertiliser, polymer, fuel, pharmaceutical and chemical production.","What is one key assumption of an ideal CSTR?"],
+["Process Control","Keep industrial processes stable and near target values.","Process control measures variables such as temperature, pressure, level and flow, then adjusts valves, heaters or pumps. Feedback controllers compare measured output with a setpoint.","Error = setpoint − process variable. PID combines proportional, integral and derivative actions.","A temperature controller adjusts steam flow to keep a reactor at its target temperature.","Chemical plants, refineries, food processing and utilities.","What does the integral action in a PID controller help address?"],
+["Separation Processes","Separate components in industrial mixtures.","Separation processes exploit differences in physical or chemical properties. Filtration separates solids from fluids; evaporation removes solvent; membranes selectively allow some species to pass.","Separation selection depends on particle size, volatility, solubility, diffusivity and membrane selectivity.","A filter removes suspended solids from a liquid stream.","Water purification, mineral processing, pharmaceuticals and gas processing.","Which separation process uses a porous medium to retain suspended solids?"],
+["Process Safety","Identify hazards and reduce process risk.","Process safety prevents major incidents involving hazardous materials and energy. Hazard identification, risk assessment, containment, relief systems, procedures and emergency planning work together. Safety must be designed into the process.","Risk is commonly assessed using likelihood and consequence; a risk matrix is a screening tool, not a substitute for detailed analysis.","A pressure-relief device protects equipment from overpressure when correctly designed and maintained.","Chemical plants, refineries, storage facilities and laboratories.","Why is a hazard and operability study (HAZOP) conducted?"]
+]},
 {
-id:"medical",
-name:"Medicine & Medical Science",
-icon:"🩺",
-desc:"Human anatomy, physiology and health science.",
+id:"medicine",name:"Medical Sciences",icon:"🩺",level:"Undergraduate foundations",description:"Anatomy, physiology, biochemistry, pathology, pharmacology and public health.",
 topics:[
-["Human Anatomy","Studies the structure of the human body.","Example: The heart is located in the chest."],
-["Physiology","Studies how body systems function.","Example: The lungs exchange oxygen and carbon dioxide."],
-["Microbiology","Studies microorganisms.","Example: Bacteria and fungi."],
-["Pharmacology","Studies medicines and their effects.","Example: Medicines can interact with receptors in the body."],
-["Public Health","Studies health and disease prevention in communities.","Example: Clean drinking water helps prevent disease."]
-]
-},
-
+["Human Anatomy","Study the structure of the human body.","Anatomy describes body structures and their relationships. The body is organised into cells, tissues, organs and organ systems. Anatomical position provides a standard reference for describing location and direction.","Directional terms include anterior (front), posterior (back), superior (above), inferior (below), medial (toward midline) and lateral (away from midline).","The heart is located in the thoracic cavity, between the lungs, within the mediastinum.","Clinical examination, surgery, radiology, physiotherapy and medical device design.","What does the anatomical term 'medial' mean?"],
+["Human Physiology","Understand normal function of body systems.","Physiology explains how body systems work. The cardiovascular system circulates blood; the respiratory system exchanges gases; the kidneys regulate fluid, electrolytes and waste; the nervous and endocrine systems coordinate functions.","Cardiac output = heart rate × stroke volume. Normal physiological values vary with age, context and individual factors.","If heart rate is 70 beats/min and stroke volume is 70 mL/beat, cardiac output is 4,900 mL/min or 4.9 L/min.","Clinical medicine, exercise science, critical care and biomedical research.","Define cardiac output and state its basic equation."],
+["Medical Biochemistry","Study the chemical processes of living systems.","Medical biochemistry examines carbohydrates, lipids, proteins, enzymes, vitamins and metabolic pathways. Enzymes speed biochemical reactions by lowering activation energy and are often regulated by cells.","ATP is a major energy-transfer molecule. Enzyme activity can depend on temperature, pH, substrate concentration and inhibitors.","Glycolysis breaks glucose into pyruvate and produces a net gain of ATP and NADH per glucose molecule.","Clinical laboratory testing, metabolism, nutrition and disease research.","What is the general role of enzymes in biochemical reactions?"],
+["Pathology","Understand disease mechanisms and tissue changes.","Pathology studies causes and effects of disease. General pathology examines cellular injury, inflammation, repair and neoplasia. Clinical pathology uses laboratory tests to support diagnosis and monitoring.","A diagnostic test is interpreted using clinical context, sensitivity, specificity and pre-test probability.","Inflammation is a protective response to tissue injury or infection, but excessive or persistent inflammation can cause harm.","Disease diagnosis, laboratory medicine, cancer research and public health.","What is the difference between a sign and a symptom?"],
+["Pharmacology","Study how drugs act and how the body handles them.","Pharmacology examines drug effects and drug movement through the body. Pharmacodynamics concerns what a drug does to the body; pharmacokinetics concerns absorption, distribution, metabolism and excretion.","ADME = absorption, distribution, metabolism and excretion. Half-life is the time for a drug concentration or amount to decrease by half under a defined kinetic model.","A drug may be absorbed in the gut, distributed in blood, metabolised by the liver and excreted by the kidneys.","Medicine development, safe prescribing, clinical pharmacy and toxicology.","What does pharmacokinetics study?"],
+["Microbiology and Immunology","Study infectious organisms and immune defence.","Medical microbiology studies organisms that cause infections. Immunology studies innate and adaptive immune responses. Vaccines train immune systems to recognise specific antigens and respond more effectively on later exposure.","Innate immunity provides rapid, broad defence. Adaptive immunity includes B cells, antibodies and T cells.","Antibodies can bind specific antigens and help neutralise pathogens or mark them for immune action.","Infection prevention, vaccination, diagnostics and antimicrobial research.","Name one difference between innate and adaptive immunity."],
+["Medical Genetics","Understand inherited conditions and genetic variation.","Medical genetics studies how genetic variation contributes to health and disease. Some conditions follow Mendelian inheritance, while many common diseases involve multiple genes and environmental factors. Genetic tests require appropriate interpretation and counselling.","Autosomal dominant, autosomal recessive, X-linked and mitochondrial inheritance are major patterns.","A person with two copies of a pathogenic variant in a recessive gene may be affected, depending on the specific condition.","Genetic counselling, prenatal testing, rare disease diagnosis and personalised medicine.","What does autosomal recessive inheritance mean?"],
+["Epidemiology and Public Health","Study disease patterns in populations.","Epidemiology examines the distribution and determinants of health events. Incidence measures new cases over a period; prevalence measures existing cases in a population at a point or over a period. Public health uses evidence to prevent disease and improve health.","Incidence rate = new cases/person-time at risk. Prevalence = existing cases/population, using a defined time frame.","A vaccination programme can reduce the risk of outbreaks by increasing population immunity.","Disease surveillance, health policy, screening and community health.","Explain the difference between incidence and prevalence."]
+]},
 {
-id:"environment",
-name:"Environmental Science",
-icon:"🌍",
-desc:"Climate, pollution and sustainability.",
+id:"environment",name:"Environmental Science",icon:"🌱",level:"BSc / BTech",description:"Ecology, climate, pollution, environmental chemistry and sustainability.",
 topics:[
-["Climate","Climate describes long-term weather patterns.","Example: Average temperatures over many years."],
-["Pollution","Pollution introduces harmful substances into the environment.","Example: Industrial wastewater can pollute rivers."],
-["Renewable Energy","Energy from naturally replenished sources.","Example: Solar and wind power."]
-]
-},
-
+["Ecosystems and Biodiversity","Study ecological communities and biological variety.","An ecosystem includes organisms and their physical environment. Biodiversity includes genetic, species and ecosystem diversity. Ecosystem stability can depend on interactions among species and environmental conditions.","Energy flows through ecosystems; matter such as carbon and nitrogen cycles through living and non-living components.","Wetlands can provide habitat, store carbon and help filter water.","Conservation, land management, restoration and environmental assessment.","Name three levels of biodiversity."],
+["Climate Science","Understand Earth's climate system and climate change.","Climate is long-term patterns of temperature, rainfall and other conditions. Greenhouse gases absorb and re-emit infrared radiation. Human activities have increased atmospheric greenhouse gas concentrations, contributing to global warming.","Climate differs from weather: weather is short-term atmospheric conditions; climate is long-term statistical patterns.","A rise in greenhouse gas concentrations changes Earth's energy balance and contributes to warming.","Climate adaptation, renewable energy, agriculture and risk planning.","Explain the difference between weather and climate."],
+["Air Pollution","Study pollutants, sources and effects.","Air pollution includes gases and particles that can harm health and ecosystems. Sources include transport, industry, power generation, burning and natural events. Pollutant concentrations depend on emissions, chemistry and atmospheric conditions.","PM₂.₅ refers to particles with aerodynamic diameter around 2.5 micrometres or smaller. Concentration is often reported in μg/m³.","Vehicle exhaust and combustion can contribute to urban particulate and gaseous pollution.","Air-quality monitoring, emission control, urban planning and public health.","What does PM₂.₅ describe?"],
+["Water Pollution and Treatment","Understand contaminants and water-quality protection.","Water pollution occurs when physical, chemical or biological contaminants degrade water quality. Treatment methods may include screening, sedimentation, filtration, biological processes and disinfection.","Dissolved oxygen supports aquatic life. BOD estimates biodegradable organic pollution under a standard test.","Wastewater treatment reduces contaminants before discharge or reuse.","Drinking-water systems, wastewater plants, rivers and industrial discharge control.","Why is disinfection used in drinking-water treatment?"],
+["Solid Waste Management","Study waste prevention, collection, treatment and disposal.","Solid waste management aims to reduce waste generation and environmental harm. The waste hierarchy prioritises prevention, reuse and recycling before recovery and disposal where practical.","Waste hierarchy: prevent, reduce, reuse, recycle, recover, dispose.","Separating food waste can support composting or anaerobic digestion.","Municipal services, circular economy, recycling and landfill management.","Why is waste segregation important?"],
+["Environmental Impact Assessment","Evaluate environmental effects of proposed projects.","Environmental impact assessment identifies likely effects of a proposed project before major decisions are made. It considers alternatives, impacts, mitigation, monitoring and public consultation under applicable rules.","A typical EIA process includes screening, scoping, baseline study, impact prediction, mitigation and monitoring.","A road project assessment may examine habitat fragmentation, noise, air quality and water drainage.","Infrastructure planning, industry, mining and environmental governance.","What is the purpose of baseline environmental data in an EIA?"],
+["Sustainable Development","Balance environmental, social and economic goals.","Sustainable development meets present needs while protecting the ability of future generations to meet theirs. It considers resource efficiency, equity, ecosystem health and long-term resilience.","Life-cycle assessment evaluates environmental impacts across stages such as raw-material extraction, manufacture, use and end-of-life.","Designing a durable, repairable product can reduce material use over its life cycle.","Clean energy, sustainable cities, circular manufacturing and policy.","What is meant by a product life-cycle assessment?"],
+["Environmental Chemistry","Study chemical processes in air, water and soil.","Environmental chemistry examines the sources, reactions, transport and fate of chemicals in the environment. Pollutants may transform through sunlight, oxidation, microbial activity and interactions with soil or water.","Concentration may be expressed as mg/L, μg/L or parts per million depending on context.","Some pesticides can persist in soil or water and may enter food webs.","Pollution monitoring, remediation, water treatment and chemical risk assessment.","Name two processes that can transform chemicals in the environment."]
+]},
 {
-id:"aerospace",
-name:"Aerospace Engineering",
-icon:"🚀",
-desc:"Aircraft, spacecraft and propulsion.",
+id:"aerospace",name:"Aerospace Engineering",icon:"🚀",level:"BTech",description:"Aerodynamics, propulsion, flight mechanics, structures and spacecraft systems.",
 topics:[
-["Aerodynamics","Studies air movement around objects.","Example: Aircraft wings generate lift."],
-["Propulsion","Studies systems that produce thrust.","Example: Jet engines."],
-["Space Engineering","Studies spacecraft and satellite systems.","Example: Solar-powered satellites."]
-]
-},
-
+["Aerodynamics","Study air flow around aircraft and other bodies.","Aerodynamics examines forces created by air flow. Lift acts broadly perpendicular to the relative flow and drag acts against it. Shape, speed, density and angle of attack influence aerodynamic forces.","Lift: L = ½ρV²SCL. Drag: D = ½ρV²SCD.","An aircraft wing generates lift through its pressure distribution and flow turning; the simplified lift equation helps estimate it.","Aircraft wings, wind turbines, cars and sports equipment.","Name two factors that affect aerodynamic lift."],
+["Flight Mechanics","Understand aircraft motion and performance.","Flight mechanics studies aircraft forces, moments, stability and control. Aircraft motion depends on thrust, drag, lift, weight and control-surface inputs. Stability describes how a vehicle responds to disturbances.","In steady level flight, lift approximately balances weight and thrust approximately balances drag.","An aircraft climbs when its flight condition provides excess thrust or suitable energy to gain altitude.","Aircraft performance, autopilots, flight testing and pilot training.","What forces approximately balance during steady, level flight?"],
+["Aircraft Propulsion","Study engines that produce thrust.","Propulsion systems generate thrust by accelerating air or exhaust in a direction that produces an opposing force. Gas turbines compress air, add energy through combustion and expand hot gases through a turbine and nozzle.","Thrust is related to momentum change of the flow; simplified form F ≈ ṁ(Ve−V0), with pressure terms included when needed.","A turbofan produces thrust by accelerating a large mass of air, including bypass flow.","Commercial aircraft, military aircraft, rockets and unmanned systems.","What is the function of a compressor in a gas-turbine engine?"],
+["Aerospace Structures","Design lightweight structures that withstand flight loads.","Aerospace structures must be strong, stiff, lightweight and fatigue resistant. Aircraft wings, fuselages and control surfaces experience aerodynamic, inertial, pressure and thermal loads.","Stress: σ=F/A. Structural design also considers buckling, fatigue, fracture and damage tolerance.","An aircraft wing spar carries major bending loads along the wing span.","Aircraft frames, launch vehicles, satellites and composite structures.","Why is weight reduction important in aircraft design?"],
+["Orbital Mechanics","Understand satellite motion and orbital paths.","Orbital mechanics applies gravity and motion equations to spacecraft trajectories. An orbit is a path determined by position, velocity and gravitational forces. Orbit selection depends on mission needs.","For a circular orbit: v = √(GM/r). Orbital period: T = 2π√(r³/GM).","A low Earth orbit satellite travels rapidly around Earth and repeatedly passes over different regions.","Communication satellites, Earth observation, navigation and space exploration.","What happens to circular orbital speed as orbital radius increases?"],
+["Spacecraft Systems","Study subsystems that keep spacecraft operating.","Spacecraft combine structures, power, thermal control, communication, navigation, propulsion and onboard computing. These subsystems must operate reliably in a harsh environment with limited repair access.","Solar arrays generate electrical power; batteries store energy; thermal systems manage heat; antennas support communication.","An Earth-observation satellite uses sensors, onboard storage and a radio link to send data to ground stations.","Satellite communications, science missions, navigation and remote sensing.","Why does a spacecraft need a thermal-control system?"],
+["Avionics and Navigation","Understand aircraft electronics and guidance.","Avionics includes aircraft communication, navigation, monitoring and control electronics. Navigation systems estimate position and motion using sensors and external signals. Redundancy and fault tolerance are important for safety.","Inertial navigation uses accelerometers and gyroscopes; satellite navigation uses signals from navigation satellites.","An aircraft combines inertial sensors and satellite navigation to estimate its position.","Flight management, autopilot, radar and air-traffic systems.","What information can an inertial measurement unit provide?"],
+["Unmanned Aerial Vehicles","Study drone design, control and applications.","An unmanned aerial vehicle operates without an onboard pilot. It combines airframe, propulsion, battery, sensors, communication and control software. Safe operation requires awareness of weather, airspace and regulations.","A multirotor controls movement by changing rotor thrust and torque.","Drones can map agricultural fields or inspect infrastructure where access is difficult.","Surveying, agriculture, inspection, disaster response and research.","How does a multirotor drone change its altitude?"]
+]},
 {
-id:"materials",
-name:"Materials Science",
-icon:"🔩",
-desc:"Metals, polymers, ceramics and composites.",
+id:"materials",name:"Materials Science",icon:"🔩",level:"BSc / BTech",description:"Material structure, properties, metals, ceramics, polymers and composites.",
 topics:[
-["Metals","Metals are commonly strong and electrically conductive.","Example: Copper is used in electrical wiring."],
-["Polymers","Polymers contain long molecular chains.","Example: Plastic materials."],
-["Composites","Composites combine different materials.","Example: Fibreglass."]
-]
-}
-
+["Structure of Materials","Understand atomic arrangement and crystal structures.","Materials properties depend on atomic bonding and structure. Crystalline solids have repeating atomic arrangements; amorphous materials lack long-range periodic order. Defects can strongly affect material behaviour.","Common metallic crystal structures include FCC, BCC and HCP. A unit cell represents repeating crystal geometry.","Copper commonly has an FCC crystal structure, which contributes to its ductility.","Metallurgy, semiconductors, ceramics and materials design.","What is the difference between crystalline and amorphous solids?"],
+["Mechanical Properties","Study strength, hardness, ductility and toughness.","Mechanical properties describe how a material responds to forces. Strength concerns resistance to failure; hardness concerns resistance to local deformation; ductility describes plastic deformation before fracture; toughness concerns energy absorption before fracture.","Young's modulus = stress/strain in the linear elastic region. Hardness and toughness are measured using different tests.","A ductile metal can deform substantially before fracture, while a brittle ceramic may fracture with little plastic deformation.","Structural design, manufacturing, product testing and material selection.","Explain the difference between strength and toughness."],
+["Metallurgy and Heat Treatment","Understand metals, alloys and thermal processing.","Metallurgy studies metals and alloys. Heat treatment changes microstructure and properties through controlled heating and cooling. Processes include annealing, normalising, quenching and tempering.","Heat-treatment response depends on composition, temperature, holding time and cooling rate.","Quenching can harden some steels; tempering afterward can improve toughness and reduce brittleness.","Automotive components, tools, machinery and structural steel.","Why may quenched steel be tempered?"],
+["Polymers","Study plastics, elastomers and polymer structure.","Polymers are large molecules made from repeating units called monomers. Thermoplastics soften when heated and can often be reshaped; thermosets form cross-linked networks and do not melt in the same way.","Polymer properties depend on chain length, branching, crystallinity, cross-linking and additives.","Polyethylene is widely used in packaging because it is lightweight and chemically resistant.","Packaging, medical devices, insulation, textiles and vehicle components.","Give one difference between thermoplastics and thermosetting polymers."],
+["Ceramics and Glasses","Understand hard, heat-resistant and often brittle materials.","Ceramics are inorganic, non-metallic materials. They often have high hardness, high-temperature stability and good corrosion resistance, but many are brittle. Glasses are generally amorphous solids.","Properties depend on bonding, porosity, grain structure and processing.","Alumina is used in electrical insulation and wear-resistant components.","Tiles, refractories, cutting tools, electronics and biomedical implants.","Why are many ceramics brittle at room temperature?"],
+["Composite Materials","Combine materials to obtain useful properties.","A composite combines two or more distinct constituents, commonly a matrix and reinforcement. The matrix holds the structure together while reinforcement improves properties such as stiffness or strength.","Composite properties depend on fibre direction, volume fraction, interface quality and manufacturing defects.","Glass-fibre reinforced polymer combines polymer matrix with glass fibres.","Aircraft structures, wind turbine blades, sporting goods and vehicle panels.","What are the roles of matrix and reinforcement in a composite?"],
+["Corrosion and Degradation","Study how materials deteriorate in service.","Corrosion is the degradation of materials through chemical or electrochemical reactions with their environment. Protection methods include coatings, inhibitors, material selection and cathodic protection.","Corrosion rate depends on environment, material, temperature and electrochemical conditions.","A protective coating can reduce contact between steel and moisture or corrosive chemicals.","Pipelines, bridges, vehicles, marine equipment and industrial plants.","Name two methods used to reduce corrosion."],
+["Semiconductor Materials","Understand materials used in electronic devices.","Semiconductors have electrical conductivity between conductors and insulators, and their conductivity can be controlled by doping, temperature and light. Silicon is widely used in electronic devices.","Doping creates n-type material with donor electrons or p-type material with acceptor-created holes.","A p-n junction is the basis of many diodes and is used in solar cells.","Microprocessors, sensors, LEDs, power electronics and solar panels.","What is the difference between n-type and p-type semiconductor material?"]
+]},
+{
+id:"electronics",name:"Electronics and Communication",icon:"📡",level:"BTech",description:"Semiconductor devices, analogue circuits, digital systems, signals and communication.",
+topics:[
+["Semiconductor Devices","Study diodes, transistors and semiconductor junctions.","Semiconductor devices control electrical current using material properties and junctions. A diode allows current more readily in one direction under normal operating conditions. Transistors can act as switches or amplifiers.","A diode has an anode and cathode. A BJT has emitter, base and collector; a MOSFET has gate, source and drain.","A rectifier uses diodes to convert AC into pulsating DC.","Power supplies, switching circuits, sensors and integrated circuits.","What is the basic function of a diode?"],
+["Analogue Electronics","Understand amplifiers and continuous signals.","Analogue circuits process continuously varying signals. Operational amplifiers can amplify differences between input voltages and are used in filters, buffers and signal-conditioning circuits.","Ideal op-amp assumptions often include very high input impedance and very high open-loop gain; practical circuits have limits.","A non-inverting op-amp amplifier has ideal gain Av = 1 + Rf/R1.","Audio systems, sensors, instrumentation and signal conditioning.","What is the purpose of an amplifier?"],
+["Digital Electronics","Study binary logic and digital circuits.","Digital electronics represents information using discrete logic levels. Logic gates implement Boolean functions. Combinational circuits depend on current inputs; sequential circuits also depend on stored state.","AND: Y=A·B. OR: Y=A+B. NOT: Y=Ā. A flip-flop stores one bit.","A binary adder adds digital numbers using logic gates.","Computers, controllers, calculators and communication equipment.","What output does an AND gate produce when both inputs are 1?"],
+["Signals and Systems","Analyse signals and system responses.","A signal carries information and a system transforms an input into an output. Signals may be continuous-time or discrete-time, periodic or aperiodic. System properties include linearity, time invariance and stability.","For a sinusoid x(t)=A sin(2πft+φ), A is amplitude, f is frequency and φ is phase.","An audio filter can reduce unwanted high-frequency noise in a signal.","Audio, radar, image processing, control and communications.","What is the difference between a continuous-time and a discrete-time signal?"],
+["Communication Systems","Understand how information is transmitted.","Communication systems transmit information through a channel. A transmitter encodes and modulates information; a receiver detects and recovers it. Noise and interference can affect reliability.","Modulation changes a carrier's amplitude, frequency or phase. Bandwidth measures a frequency range occupied by a signal or channel.","A radio transmitter modulates a carrier so information can travel over an antenna.","Radio, mobile networks, satellite links, Wi-Fi and broadcasting.","Why is modulation used in communication systems?"],
+["Microprocessors and Microcontrollers","Study programmable electronic control systems.","A microprocessor is a CPU implemented on a chip and typically relies on external memory and peripherals. A microcontroller integrates a processor with memory and input/output peripherals for embedded control.","A microcontroller commonly includes CPU, RAM, non-volatile memory, timers and GPIO.","A microcontroller can read a temperature sensor and switch a fan on when a threshold is reached.","Embedded systems, appliances, vehicles, robotics and IoT.","Give one advantage of a microcontroller for embedded applications."],
+["Embedded Systems and IoT","Connect sensors, software and physical devices.","Embedded systems are computing systems built into products to perform specific functions. Internet of Things systems connect devices to exchange data, often using sensors, communication modules and cloud or edge processing.","A typical IoT path is sensor → controller → network → application. Security and reliable updates are essential.","A smart energy meter measures electricity use and sends readings to a monitoring platform.","Smart homes, industry, agriculture, healthcare and transport.","Name two security concerns in connected devices."],
+["Digital Signal Processing","Process sampled signals using algorithms.","Digital signal processing analyses and modifies discrete-time signals. Sampling converts a continuous signal into discrete measurements. Filtering, transforms and spectral analysis are common techniques.","Sampling theorem: a band-limited signal must be sampled above twice its highest frequency for ideal reconstruction, under the theorem's assumptions.","A digital audio filter can reduce low-frequency hum from a recording.","Speech processing, medical imaging, radar, music and communications.","What is the Nyquist sampling condition?"]
+]}
 ];
 
-// PAGE NAVIGATION
-
-function showPage(page) {
-  const pages=[
-    "home","subjects","lesson",
-    "search","notes","chat"
-  ];
-
-  pages.forEach(p=>{
-    document.getElementById(p+"Page")
-      .classList.toggle("hidden",p!==page);
-  });
-
-  if(page==="notes") renderNotes();
+let currentSubject=null,currentLesson=null;
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showPage(id,btn){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ window.scrollTo(0,0);
+ if(id==="notes")renderNotes();
 }
-
-// SUBJECT DISPLAY
-
-function subjectCards() {
-  let html="";
-
-  subjects.forEach(s=>{
-    html+=`
-      <div class="card">
-        <h3>${s.icon} ${s.name}</h3>
-        <p>${s.desc}</p>
-        <button class="btn"
-          onclick="openSubject('${s.id}')">
-          Open Subject
-        </button>
-      </div>`;
-  });
-
-  document.getElementById("homeSubjects").innerHTML=html;
-  document.getElementById("allSubjects").innerHTML=html;
+function subjectCard(s){
+ return `<div class="subject-card" onclick="openCourse('${s.id}')">
+ <div class="subject-icon">${s.icon}</div><span class="tag">${s.level}</span>
+ <h3>${esc(s.name)}</h3><p>${esc(s.description)}</p>
+ <b>${s.topics.length} lessons →</b></div>`;
 }
-
-function openSubject(id) {
-  const s=subjects.find(x=>x.id===id);
-
-  let html=`
-    <div class="hero">
-      <h1>${s.icon} ${s.name}</h1>
-      <p>${s.desc}</p>
-    </div>
-    <div class="grid">`;
-
-  s.topics.forEach((t,i)=>{
-    html+=`
-      <div class="card">
-        <h3>${t[0]}</h3>
-        <p>${t[1]}</p>
-        <button class="btn"
-          onclick="openLesson('${id}',${i})">
-          Study Topic
-        </button>
-      </div>`;
-  });
-
-  html+="</div>";
-
-  document.getElementById("lessonContent").innerHTML=html;
-  showPage("lesson");
+function renderSubjects(){
+ document.getElementById("homeSubjects").innerHTML=subjects.slice(0,8).map(subjectCard).join("");
+ document.getElementById("allSubjects").innerHTML=subjects.map(subjectCard).join("");
+ let total=subjects.reduce((n,s)=>n+s.topics.length,0);
+ document.getElementById("countLabel").textContent=subjects.length+" subjects · "+total+" lessons currently included";
 }
-
-function openLesson(id,index) {
-  const s=subjects.find(x=>x.id===id);
-  const t=s.topics[index];
-
-  document.getElementById("lessonContent").innerHTML=`
-    <div class="lesson">
-      <h2>${t[0]}</h2>
-      <p>${t[1]}</p>
-      <h3>Simple Example</h3>
-      <div class="example">${t[2]}</div>
-      <h3>Remember</h3>
-      <p>Understand the basic concept first.
-      Practise examples and gradually study advanced topics.</p>
-      <button class="btn"
-        onclick="makeLessonNote('${id}',${index})">
-        Create Notes
-      </button>
-    </div>`;
-
-  showPage("lesson");
+function openCourse(id){
+ currentSubject=subjects.find(s=>s.id===id);
+ if(!currentSubject)return;
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById("course").classList.remove("hidden");
+ document.getElementById("courseTitle").textContent=currentSubject.icon+" "+currentSubject.name;
+ document.getElementById("courseDescription").textContent=currentSubject.description+" · "+currentSubject.level;
+ document.getElementById("topicList").innerHTML=currentSubject.topics.map((t,i)=>`
+ <div class="topic-card" onclick="openLesson(${i})">
+ <span class="tag">LESSON ${i+1}</span><h3>${esc(t[0])}</h3><p class="muted">${esc(t[1])}</p><b>Open lesson →</b>
+ </div>`).join("");
+ window.scrollTo(0,0);
 }
-
-// SEARCH FUNCTION
-
-function searchContent(value) {
-  if(value.trim().length<2) {
-    if(!value.trim()) showPage("home");
-    return;
+function openLesson(i){
+ currentLesson=currentSubject.topics[i];
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById("lessonPage").classList.remove("hidden");
+ const t=currentLesson;
+ document.getElementById("lessonContent").innerHTML=`
+ <span class="tag">${esc(currentSubject.name)} · UNDERGRADUATE</span>
+ <h1>${esc(t[0])}</h1><p class="muted">${esc(t[1])}</p>
+ <h2>1. Definition</h2><div class="content-box">${esc(t[1])}</div>
+ <h2>2. Explanation</h2><p>${esc(t[2])}</p>
+ <h2>3. Important formulas and concepts</h2><div class="content-box formula">${esc(t[3])}</div>
+ <h2>4. Worked example</h2><div class="content-box">${esc(t[4])}</div>
+ <h2>5. Real-world applications</h2><p>${esc(t[5])}</p>
+ <div class="practice"><h2>6. Practice question</h2><p>${esc(t[6])}</p>
+ <button class="primary" onclick="makeLessonNote()">Save this lesson to My Notes</button></div>`;
+ window.scrollTo(0,0);
+}
+function makeLessonNote(){
+ const t=currentLesson;
+ const note={id:Date.now(),title:t[0],text:`${t[0]}\n\nDefinition:\n${t[1]}\n\nExplanation:\n${t[2]}\n\nFormulas and concepts:\n${t[3]}\n\nWorked example:\n${t[4]}\n\nApplications:\n${t[5]}\n\nPractice question:\n${t[6]}`,drawing:""};
+ let notes=getNotes();notes.push(note);localStorage.setItem("voltax_notes",JSON.stringify(notes));
+ alert("Lesson saved in My Notes.");
+}
+function searchLessons(q){
+ q=q.trim().toLowerCase();
+ const box=document.getElementById("searchResults");
+ if(!q){box.innerHTML='<div class="empty">Search for a topic to find lessons.</div>';return;}
+ let results=[];
+ subjects.forEach(s=>s.topics.forEach((t,i)=>{
+  let hay=[s.name,s.description,...t].join(" ").toLowerCase();
+  if(hay.includes(q)||q.split(/\s+/).filter(w=>w.length>2).some(w=>hay.includes(w))){
+   results.push({s,t,i});
   }
+ }));
+ box.innerHTML=results.length?results.map(r=>`
+ <div class="topic-card" onclick="openCourse('${r.s.id}');openLesson(${r.i})">
+ <span class="tag">${esc(r.s.name)}</span><h3>${esc(r.t[0])}</h3><p class="muted">${esc(r.t[1])}</p><b>Open lesson →</b></div>`).join(""):'<div class="empty">No matching lesson found. Try another keyword.</div>';
+}
+renderSubjects();
 
-  let results=[];
-
-  subjects.forEach(s=>{
-    s.topics.forEach((t,i)=>{
-      const content=(s.name+" "+t.join(" ")).toLowerCase();
-
-      if(content.includes(value.toLowerCase())) {
-        results.push({
-          subject:s,
-          topic:t,
-          index:i
-        });
-      }
-    });
-  });
-
-  let html="";
-
-  if(results.length===0) {
-    html="<p>No matching topics found.</p>";
-  }
-
-  results.forEach(r=>{
-    html+=`
-      <div class="card">
-        <h3>${r.topic[0]}</h3>
-        <p>${r.subject.name}</p>
-        <button class="btn"
-          onclick="openLesson('${r.subject.id}',${r.index})">
-          Open Lesson
-        </button>
-      </div>`;
-  });
-
-  document.getElementById("searchResults").innerHTML=html;
-  showPage("search");
+/* NOTES */
+function getNotes(){try{return JSON.parse(localStorage.getItem("voltax_notes")||"[]")}catch(e){return[]}}
+let activeNoteId=null;
+function renderNotes(){
+ let notes=getNotes();
+ document.getElementById("noteList").innerHTML=notes.length?notes.map(n=>`
+ <div class="note-item ${n.id===activeNoteId?'active':''}" onclick="loadNote(${n.id})">
+ <span>${esc(n.title||"Untitled note")}</span><span>›</span></div>`).join(""):'<p class="muted">No notes yet. Create your first note.</p>';
+ if(activeNoteId===null&&notes.length)loadNote(notes[0].id);
+}
+function newNote(){
+ const note={id:Date.now(),title:"New Note",text:"",drawing:""};
+ let notes=getNotes();notes.push(note);localStorage.setItem("voltax_notes",JSON.stringify(notes));
+ activeNoteId=note.id;renderNotes();loadNote(note.id);
+}
+function loadNote(id){
+ const n=getNotes().find(x=>x.id===id);if(!n)return;
+ activeNoteId=id;
+ document.getElementById("noteTitle").value=n.title||"";
+ document.getElementById("noteText").value=n.text||"";
+ renderNoteListOnly();
+ clearCanvas();
+ if(n.drawing){let img=new Image();img.onload=()=>{let c=document.getElementById("drawCanvas");let ctx=c.getContext("2d");ctx.drawImage(img,0,0,c.width,c.height)};img.src=n.drawing;}
+}
+function renderNoteListOnly(){
+ let notes=getNotes();
+ document.getElementById("noteList").innerHTML=notes.map(n=>`
+ <div class="note-item ${n.id===activeNoteId?'active':''}" onclick="loadNote(${n.id})">
+ <span>${esc(n.title||"Untitled note")}</span><span>›</span></div>`).join("");
+}
+function saveCurrentNote(){
+ if(activeNoteId===null)return;
+ let notes=getNotes(),n=notes.find(x=>x.id===activeNoteId);if(!n)return;
+ n.title=document.getElementById("noteTitle").value||"Untitled note";
+ n.text=document.getElementById("noteText").value;
+ try{n.drawing=document.getElementById("drawCanvas").toDataURL("image/png")}catch(e){}
+ localStorage.setItem("voltax_notes",JSON.stringify(notes));
+ document.getElementById("saveStatus").textContent="Saved in this browser.";
+ renderNoteListOnly();
+}
+function deleteCurrentNote(){
+ if(activeNoteId===null)return;
+ if(!confirm("Delete this note permanently?"))return;
+ let notes=getNotes().filter(n=>n.id!==activeNoteId);
+ localStorage.setItem("voltax_notes",JSON.stringify(notes));activeNoteId=null;
+ document.getElementById("noteTitle").value="";document.getElementById("noteText").value="";
+ clearCanvas();renderNotes();
+}
+function exportNotes(){
+ const blob=new Blob([JSON.stringify(getNotes(),null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="voltax-notes-backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importNotes(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{let incoming=JSON.parse(reader.result);if(!Array.isArray(incoming))throw Error();
+   let existing=getNotes();incoming.forEach(n=>{if(!n.id)n.id=Date.now()+Math.random();existing.push(n)});
+   localStorage.setItem("voltax_notes",JSON.stringify(existing));activeNoteId=null;renderNotes();alert("Notes imported.");
+  }catch(err){alert("Invalid notes backup file.");}
+ };
+ reader.readAsText(file);e.target.value="";
 }
 
-// NOTES SYSTEM
-
-let currentNote=null;
-let drawing=false;
-let lastPoint=null;
-
-function getNotes() {
-  return JSON.parse(localStorage.getItem("voltaxNotes")||"[]");
+/* DRAWING PAD */
+const canvas=document.getElementById("drawCanvas"),ctx=canvas.getContext("2d");
+let drawing=false,lastX=0,lastY=0;
+function resizeCanvas(){
+ const old=document.createElement("canvas");old.width=canvas.width;old.height=canvas.height;
+ old.getContext("2d").drawImage(canvas,0,0);
+ const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.floor(250*dpr);
+ ctx.drawImage(old,0,0,canvas.width,canvas.height);
+ ctx.lineCap="round";ctx.lineJoin="round";
 }
+function pointerPos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+canvas.addEventListener("pointerdown",e=>{drawing=true;const p=pointerPos(e);lastX=p.x;lastY=p.y;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{
+ if(!drawing)return;const p=pointerPos(e);
+ ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(p.x,p.y);
+ ctx.strokeStyle=document.getElementById("penColor").value;
+ ctx.lineWidth=Number(document.getElementById("penSize").value)*(canvas.width/canvas.getBoundingClientRect().width);
+ ctx.stroke();lastX=p.x;lastY=p.y;saveCurrentNote();
+});
+canvas.addEventListener("pointerup",()=>{drawing=false;saveCurrentNote()});
+canvas.addEventListener("pointercancel",()=>drawing=false);
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height);saveCurrentNote();}
+function downloadDrawing(){const a=document.createElement("a");a.download="voltax-drawing.png";a.href=canvas.toDataURL("image/png");a.click();}
+setTimeout(resizeCanvas,100);
+window.addEventListener("resize",()=>{if(!document.getElementById("notes").classList.contains("hidden"))resizeCanvas()});
 
-function saveNotes(notes) {
-  localStorage.setItem("voltaxNotes",JSON.stringify(notes));
+/* OFFLINE CHATBOT */
+function addMessage(text,type){
+ const box=document.getElementById("chatMessages"),div=document.createElement("div");
+ div.className="msg "+type;div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight;
 }
-
-function newNote() {
-  const note={
-    id:Date.now().toString(),
-    title:"Untitled Note",
-    body:"",
-    drawing:""
-  };
-
-  let notes=getNotes();
-  notes.unshift(note);
-  saveNotes(notes);
-
-  currentNote=note.id;
-  renderNotes();
+function sendChat(){
+ const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;
+ addMessage(q,"user");input.value="";
+ const answer=answerQuestion(q);
+ setTimeout(()=>addMessage(answer,"bot"),180);
 }
-
-function makeLessonNote(id,index) {
-  const s=subjects.find(x=>x.id===id);
-  const t=s.topics[index];
-
-  const note={
-    id:Date.now().toString(),
-    title:t[0],
-    body:"Subject: "+s.name+
-      "\n\n"+t[1]+
-      "\n\nExample: "+t[2]+
-      "\n\nMy Notes:\n",
-    drawing:""
-  };
-
-  const notes=getNotes();
-  notes.unshift(note);
-  saveNotes(notes);
-
-  currentNote=note.id;
-  showPage("notes");
+function answerQuestion(question){
+ const words=question.toLowerCase().replace(/[^\w\s.-]/g," ").split(/\s+/).filter(w=>w.length>2);
+ let matches=[];
+ subjects.forEach(s=>s.topics.forEach((t,i)=>{
+  const text=[s.name,s.description,...t].join(" ").toLowerCase();
+  let score=0;
+  words.forEach(w=>{if(text.includes(w))score+=text.split(w).length-1});
+  if(score>0)matches.push({s,t,i,score});
+ }));
+ matches.sort((a,b)=>b.score-a.score);
+ if(!matches.length)return "I couldn't find that topic in my current lesson library. Try a subject or topic name such as physics, calculus, DNA, circuit theory, thermodynamics, programming or anatomy.";
+ const best=matches.slice(0,3);
+ if(words.some(w=>["subjects","courses","course"].includes(w))){
+  return "Available subjects:\n"+subjects.map(s=>"• "+s.name).join("\n");
+ }
+ return "I found these relevant lessons in the VOLTAX library:\n\n"+best.map((m,n)=>
+ `${n+1}. ${m.s.name} — ${m.t[0]}\n${m.t[1]}\n\nExplanation: ${m.t[2]}\n\nKey concept: ${m.t[3]}`).join("\n\n---\n\n")+
+ "\n\nOpen the subject lesson page for the worked example and practice question. I can only answer using content included in this website.";
 }
-
-function renderNotes() {
-  const notes=getNotes();
-
-  document.getElementById("noteList").innerHTML=
-    notes.map(n=>`
-      <div class="note-item"
-        onclick="selectNote('${n.id}')">
-        ${n.title}
-      </div>
-    `).join("");
-
-  const note=notes.find(n=>n.id===currentNote);
-
-  if(!note) {
-    document.getElementById("noteEditor").innerHTML=
-      "Create a new note to begin.";
-    return;
-  }
-
-  document.getElementById("noteEditor").innerHTML=`
-    <input id="noteTitle"
-      value="${escapeHTML(note.title)}"
-      placeholder="Note title">
-
-    <textarea id="noteBody"
-      placeholder="Write your notes here...">${escapeHTML(note.body)}</textarea>
-
-    <h3>Drawing Pad</h3>
-
-    <canvas id="drawingCanvas"
-      width="1200" height="400"></canvas>
-
-    <div class="toolbar">
-      <button class="btn secondary"
-        onclick="clearDrawing()">Clear Drawing</button>
-
-      <button class="btn"
-        onclick="saveCurrentNote()">Save Note</button>
-
-      <button class="btn"
-        onclick="deleteNote()">Delete Note</button>
-    </div>
-  `;
-
-  setupDrawing(note);
-}
-
-function escapeHTML(value) {
-  return String(value||"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function selectNote(id) {
-  currentNote=id;
-  renderNotes();
-}
-
-function setupDrawing(note) {
-  const canvas=document.getElementById("drawingCanvas");
-  const ctx=canvas.getContext("2d");
-
-  ctx.lineWidth=4;
-  ctx.lineCap="round";
-  ctx.strokeStyle="#222";
-
-  if(note.drawing) {
-    const img=new Image();
-    img.onload=()=>ctx.drawImage(img,0,0);
-    img.src=note.drawing;
-  }
-
-  function point(e) {
-    const rect=canvas.getBoundingClientRect();
-    return {
-      x:(e.clientX-rect.left)*canvas.width/rect.width,
-      y:(e.clientY-rect.top)*canvas.height/rect.height
-    };
-  }
-
-  canvas.onpointerdown=e=>{
-    drawing=true;
-    lastPoint=point(e);
-    canvas.setPointerCapture(e.pointerId);
-  };
-
-  canvas.onpointermove=e=>{
-    if(!drawing) return;
-
-    const p=point(e);
-
-    ctx.beginPath();
-    ctx.moveTo(lastPoint.x,lastPoint.y);
-    ctx.lineTo(p.x,p.y);
-    ctx.stroke();
-
-    lastPoint=p;
-  };
-
-  canvas.onpointerup=()=>{
-    drawing=false;
-    lastPoint=null;
-  };
-
-  canvas.onpointercancel=()=>{
-    drawing=false;
-    lastPoint=null;
-  };
-}
-
-function clearDrawing() {
-  const c=document.getElementById("drawingCanvas");
-  c.getContext("2d").clearRect(0,0,c.width,c.height);
-}
-
-function saveCurrentNote() {
-  const notes=getNotes();
-  const note=notes.find(n=>n.id===currentNote);
-
-  if(!note) return;
-
-  note.title=document.getElementById("noteTitle").value;
-  note.body=document.getElementById("noteBody").value;
-
-  note.drawing=
-    document.getElementById("drawingCanvas")
-      .toDataURL("image/png");
-
-  saveNotes(notes);
-  alert("Note saved successfully!");
-}
-
-function deleteNote() {
-  if(!confirm("Delete this note?")) return;
-
-  saveNotes(getNotes().filter(n=>n.id!==currentNote));
-
-  currentNote=null;
-  renderNotes();
-}
-
-function exportNotes() {
-  const blob=new Blob(
-    [JSON.stringify(getNotes(),null,2)],
-    {type:"application/json"}
-  );
-
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="voltax-notes.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
-// BUILT-IN LEARNING CHATBOT
-
-function chatbotAnswer(question) {
-  const q=question.toLowerCase();
-  const results=[];
-
-  subjects.forEach(s=>{
-    s.topics.forEach(t=>{
-      const text=(s.name+" "+t.join(" ")).toLowerCase();
-
-      if(text.includes(q) ||
-        q.includes(t[0].toLowerCase())) {
-        results.push(t);
-      }
-    });
-  });
-
-  if(results.length===0) {
-    return "I could not find this topic in my existing learning database. Try searching for Physics, Chemistry, Biology, Electricity, Motors, DNA, Programming or Anatomy.";
-  }
-
-  return results.slice(0,3).map(t=>
-    t[0]+"\n"+t[1]+"\nExample: "+t[2]
-  ).join("\n\n");
-}
-
-function sendChat() {
-  const input=document.getElementById("chatInput");
-  const question=input.value.trim();
-
-  if(!question) return;
-
-  const box=document.getElementById("chatBox");
-
-  const user=document.createElement("div");
-  user.className="msg user";
-  user.textContent=question;
-  box.appendChild(user);
-
-  const bot=document.createElement("div");
-  bot.className="msg bot";
-  bot.textContent=chatbotAnswer(question);
-  box.appendChild(bot);
-
-  input.value="";
-  box.scrollTop=box.scrollHeight;
-}
-
-// INITIALISE WEBSITE
-
-subjectCards();
-
 </script>
 </body>
 </html>
+
+                                  
